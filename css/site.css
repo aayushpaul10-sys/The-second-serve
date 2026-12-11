@@ -484,3 +484,18 @@ a.contact-card:hover { border-color: var(--court); transform: translateY(-3px); 
   .serve { display: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* Shipment log (our-work) */
+.log-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: 32px; }
+.log-grid > * { min-width: 0; }
+.log-table-wrap { overflow-x: auto; }
+.log-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.log-table th, .log-table td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1.5px solid rgba(30, 56, 43, .2); white-space: nowrap; }
+.log-table thead th { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1.5px solid var(--court); }
+.log-table tfoot td { font-weight: 800; color: var(--court); border-bottom: 0; }
+.log-table a { color: var(--court); font-weight: 700; }
+.receipt { margin: 0; display: grid; gap: 12px; }
+.receipt img { width: 100%; height: auto; border-radius: var(--radius); border: 1.5px solid rgba(30, 56, 43, .2); background: #fff; }
+.receipt figcaption { color: var(--muted); font-size: .95rem; }
+@media (max-width: 860px) { .log-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .log-table th:nth-child(4), .log-table td:nth-child(4) { display: none; } }
