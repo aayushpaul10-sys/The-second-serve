@@ -499,3 +499,4 @@ a.contact-card:hover { border-color: var(--court); transform: translateY(-3px); 
 .receipt figcaption { color: var(--muted); font-size: .95rem; }
 @media (max-width: 860px) { .log-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .log-table th:nth-child(4), .log-table td:nth-child(4) { display: none; } }
+.log-note { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
