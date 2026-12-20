@@ -18,7 +18,7 @@
     steps();
     faq();
     copyButtons();
-    if (!reduce && finePointer) { tilt(); magnet(); }
+    if (!reduce && finePointer) { tilt(); magnet(); spotlight(); }
     if (!reduce) parallax();
     if (!reduce) window.addEventListener("load", () => setTimeout(serve, 650), { once: true });
   });
@@ -238,6 +238,17 @@
         el.style.transform = `translate(${(x * 0.18).toFixed(1)}px, ${(y * 0.3).toFixed(1)}px)`;
       });
       el.addEventListener("pointerleave", (e) => { setOrigin(e); el.style.transform = ""; });
+    });
+  }
+
+  /* Spotlight cards: a soft glow follows the cursor */
+  function spotlight() {
+    $$("[data-spot]").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        el.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
     });
   }
 

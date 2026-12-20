@@ -72,35 +72,97 @@
       </div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
+          <span class="eyebrow reveal" style="--d: .1s"><span class="dot" aria-hidden="true"></span>Student-run · Southwest Michigan</span>
           <h1 class="hero-title" data-split>Dead tennis balls don’t belong in a landfill.</h1>
-          <p class="hero-lede reveal" style="--d: .55s">We collect used balls from tennis facilities in Southwest Michigan for free and ship them to <a href="https://www.recycleballs.org/" target="_blank" rel="noopener noreferrer">RecycleBalls</a>, where they become playground surfaces, horse arena footing and new courts.</p>
-          <div class="hero-actions reveal" style="--d: .7s">
+          <p class="hero-lede reveal" style="--d: .55s">We pick up used balls for free and send them to be recycled.</p>
+          <ul class="chip-row reveal" style="--d: .65s" aria-label="At a glance">
+            <li class="chip"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#truck"/></svg>Free pickup</li>
+            <li class="chip"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#recycle"/></svg>100% recycled</li>
+            <li class="chip"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg>HCB 501(c)(3)</li>
+          </ul>
+          <div class="hero-actions reveal" style="--d: .75s">
             <a href="partner.html" class="btn btn-ball btn-lg btn-fx" data-magnet><span class="btn-fill" aria-hidden="true"></span><span class="btn-text">Partner your facility</span></a>
             <a href="donate.html" class="btn btn-ghost btn-lg">Donate</a>
           </div>
-          <p class="hero-note reveal" style="--d: .85s">Student-run. Fiscally sponsored by HCB, a <span class="nowrap">501(c)(3)</span>.</p>
         </div>
         <figure class="hero-photo reveal" style="--d: .35s" data-tilt>
           <img src="assets/hero-1400.jpg" srcset="assets/hero-800.jpg 800w, assets/hero-1400.jpg 1400w" sizes="(max-width: 860px) 92vw, 46vw" alt="Aayush and Ryan with two boxes of collected tennis balls" width="1400" height="1402" fetchpriority="high" />
+          <figcaption class="float-badge"><span class="float-icon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#box"/></svg></span><span><strong>1,000 balls</strong>shipped to RecycleBalls</span></figcaption>
         </figure>
       </div>
     </section>
 
     <!-- Numbers -->
     <section class="section numbers" aria-label="Our numbers so far">
-      <div class="wrap stat-row">
-        <div class="stat reveal-up"><span class="stat-num" data-count="1150">1,150</span><span class="stat-label">balls collected</span></div>
-        <div class="stat reveal-up" style="--d: .08s"><span class="stat-num" data-count="1000">1,000</span><span class="stat-label">balls shipped to RecycleBalls</span></div>
-        <div class="stat reveal-up" style="--d: .16s"><span class="stat-num" data-count="4">4</span><span class="stat-label">partner facilities</span></div>
-        <div class="stat reveal-up" style="--d: .24s"><span class="stat-num" data-count="0" data-prefix="$">$0</span><span class="stat-label">cost to facilities</span></div>
+      <div class="wrap stat-cards">
+        <div class="stat-card reveal-up" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#ball"/></svg></span><span class="stat-num" data-count="1150">1,150</span><span class="stat-label">balls collected</span></div>
+        <div class="stat-card reveal-up" style="--d: .08s" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#box"/></svg></span><span class="stat-num" data-count="1000">1,000</span><span class="stat-label">balls shipped</span></div>
+        <div class="stat-card reveal-up" style="--d: .16s" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#building"/></svg></span><span class="stat-num" data-count="4">4</span><span class="stat-label">partner facilities</span></div>
+        <div class="stat-card stat-card-ball reveal-up" style="--d: .24s" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#dollar"/></svg></span><span class="stat-num" data-count="0" data-prefix="$">$0</span><span class="stat-label">cost to facilities</span></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how-cards court-dark" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-dark reveal-up">How it works</span>
+          <h2 id="how-title" class="reveal-up" style="--d: .05s">Court to recycler in 3 steps</h2>
+        </div>
+        <ol class="flow">
+          <li class="flow-card reveal-up" data-spot>
+            <div class="flow-photo"><img src="assets/bin-court.jpg" alt="A Second Serve recycling bin next to the net on an indoor tennis court" loading="lazy" style="object-position: center 70%" /></div>
+            <div class="flow-body">
+              <span class="flow-top"><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#bin"/></svg></span><span class="flow-num">01</span></span>
+              <h3>Collect</h3>
+              <p>Players drop balls in our bins. We pick them up free.</p>
+            </div>
+          </li>
+          <li class="flow-card reveal-up" style="--d: .08s" data-spot>
+            <div class="flow-photo"><img src="assets/packing.jpg" alt="Packing a box of 250 balls for shipping" loading="lazy" /></div>
+            <div class="flow-body">
+              <span class="flow-top"><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#truck"/></svg></span><span class="flow-num">02</span></span>
+              <h3>Ship</h3>
+              <p>250 balls per box, sent UPS to RecycleBalls.</p>
+            </div>
+          </li>
+          <li class="flow-card reveal-up" style="--d: .16s" data-spot>
+            <div class="flow-photo"><img src="assets/boxes.jpg" alt="Boxes packed with used tennis balls" loading="lazy" /></div>
+            <div class="flow-body">
+              <span class="flow-top"><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#recycle"/></svg></span><span class="flow-num">03</span></span>
+              <h3>Recycle</h3>
+              <p>Felt comes off, rubber is ground into new surfaces.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="section impact" aria-labelledby="impact-title">
+      <div class="wrap impact-grid">
+        <div class="impact-card reveal-up">
+          <span class="icon-badge icon-badge-lg"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#hourglass"/></svg></span>
+          <p class="big-stat"><span data-count="400">400</span>+ yrs</p>
+          <h2 id="impact-title">for a tennis ball to break down in a landfill.</h2>
+          <p class="source">Source: RecycleBalls and USTA estimates.</p>
+        </div>
+        <div class="become">
+          <span class="eyebrow reveal-up">What they become</span>
+          <div class="become-grid">
+            <div class="mini-card reveal-up" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#slide"/></svg></span><strong>Playgrounds</strong></div>
+            <div class="mini-card reveal-up" style="--d: .08s" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#horseshoe"/></svg></span><strong>Horse arenas</strong></div>
+            <div class="mini-card reveal-up" style="--d: .16s" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#court"/></svg></span><strong>New courts</strong></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Photo story -->
     <section class="section story" aria-labelledby="story-title">
       <div class="wrap story-head">
-        <h2 id="story-title" class="reveal-up">From the court to the recycler</h2>
-        <p class="reveal-up" style="--d: .08s">Every ball here was picked up, counted and packed by hand. These are the first 1,000.</p>
+        <h2 id="story-title" class="reveal-up">Every ball, by hand</h2>
+        <a class="pill-link reveal-up" href="our-work.html">See our work<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
       </div>
       <div class="photo-marquee" data-photo-marquee>
         <div class="photo-track">
@@ -117,90 +179,45 @@
     <!-- Ways to help -->
     <section class="section paths tint" aria-labelledby="paths-title">
       <div class="wrap">
-        <h2 id="paths-title" class="reveal-up">Three ways to get your balls recycled</h2>
-        <div class="path-grid">
-          <a class="path reveal-up" href="partner.html">
-            <h3>You run a tennis facility</h3>
-            <p>We set up a collection spot, pick up your used balls and handle all the shipping. It costs you nothing.</p>
-            <span class="path-link">Partner with us</span>
-          </a>
-          <a class="path reveal-up" style="--d: .08s" href="#where">
-            <h3>You play tennis</h3>
-            <p>Drop your dead balls in the bin at a partner facility instead of the trash. Don’t see your club? Tell them about us.</p>
-            <span class="path-link">See where we collect</span>
-          </a>
-          <a class="path reveal-up" style="--d: .16s" href="sponsors.html">
-            <h3>You own a business</h3>
-            <p>Sponsors pay for shipping labels and boxes so facilities never have to. Your name goes on our site.</p>
-            <span class="path-link">Become a sponsor</span>
-          </a>
+        <div class="section-head">
+          <span class="eyebrow reveal-up">Get involved</span>
+          <h2 id="paths-title" class="reveal-up" style="--d: .05s">Pick your role</h2>
         </div>
-      </div>
-    </section>
-
-    <!-- Problem -->
-    <section class="section problem" aria-labelledby="problem-title">
-      <div class="wrap problem-grid">
-        <div>
-          <p class="big-stat reveal-up" aria-hidden="true"><span data-count="400">400</span>+ years</p>
-          <h2 id="problem-title" class="reveal-up" style="--d: .08s">That’s how long a tennis ball can take to break down in a landfill.</h2>
-          <p class="source reveal-up" style="--d: .12s">Source: RecycleBalls and USTA sustainability estimates.</p>
-        </div>
-        <div class="problem-copy">
-          <p class="reveal-up">Every time we played at a local park, we saw hundreds of dead balls piled outside the fences.</p>
-          <p class="reveal-up" style="--d: .08s">Throwing a dead ball away takes two seconds. Our goal is to make recycling it just as easy.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- How it works: sticky story -->
-    <section class="section how court-dark" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title" class="reveal-up">How it works</h2>
-        <div class="how-grid" data-steps>
-          <div class="how-media" aria-hidden="true">
-            <div class="how-frame">
-              <img src="assets/boxes.jpg" alt="" class="is-active" data-step-img="0" loading="lazy" />
-              <img src="assets/packing.jpg" alt="" data-step-img="1" loading="lazy" />
-              <img src="assets/bin-court.jpg" alt="" data-step-img="2" loading="lazy" />
-            </div>
-          </div>
-          <div class="steps-wrap">
-          <span class="steps-rail" aria-hidden="true"><span class="steps-fill" data-steps-fill></span></span>
-          <ol class="steps">
-            <li class="step is-active" data-step="0">
-              <span class="step-num">Step 1</span>
-              <h3>Collect</h3>
-              <p>A facility reaches out by email, call or text. Once their balls are used up, we pick them up for free.</p>
-              <img class="step-photo" src="assets/boxes.jpg" alt="Boxes of collected tennis balls" loading="lazy" />
-            </li>
-            <li class="step" data-step="1">
-              <span class="step-num">Step 2</span>
-              <h3>Ship</h3>
-              <p>We count the balls, pack them into boxes of 250 and ship them to RecycleBalls.</p>
-              <img class="step-photo" src="assets/packing.jpg" alt="Packing a box of 250 balls for shipping" loading="lazy" />
-            </li>
-            <li class="step" data-step="2">
-              <span class="step-num">Step 3</span>
-              <h3>Recycle</h3>
-              <p>RecycleBalls’ Green Machine strips the felt and grinds the rubber into material for playgrounds, horse footing and new tennis courts.</p>
-              <img class="step-photo" style="object-position: center 75%" src="assets/bin-court.jpg" alt="A Second Serve recycling bin next to the net on an indoor tennis court" loading="lazy" />
-            </li>
-          </ol>
-          </div>
+        <div class="card-grid">
+          <a class="card reveal-up" href="partner.html" data-spot>
+            <span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#building"/></svg></span>
+            <h3>Facility</h3>
+            <p>Free bin and pickup.</p>
+            <span class="card-cta">Partner<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></span>
+          </a>
+          <a class="card reveal-up" style="--d: .08s" href="#where" data-spot>
+            <span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#ball"/></svg></span>
+            <h3>Player</h3>
+            <p>Use the bin, not the trash.</p>
+            <span class="card-cta">Find a bin<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></span>
+          </a>
+          <a class="card reveal-up" style="--d: .16s" href="sponsors.html" data-spot>
+            <span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg></span>
+            <h3>Business</h3>
+            <p>Cover boxes and labels.</p>
+            <span class="card-cta">Sponsor<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- Where we collect -->
     <section class="section where" id="where" aria-labelledby="where-title">
-      <div class="wrap where-grid">
-        <h2 id="where-title" class="reveal-up">Where we collect</h2>
-        <ul class="where-list">
-          <li class="reveal-up"><img src="assets/ball.svg" alt="" width="22" height="22" /><span><strong>Maple YMCA</strong>Kalamazoo</span></li>
-          <li class="reveal-up" style="--d: .08s"><img src="assets/ball.svg" alt="" width="22" height="22" /><span><strong>Portage YMCA</strong>Portage</span></li>
-          <li class="reveal-up" style="--d: .16s"><img src="assets/ball.svg" alt="" width="22" height="22" /><span><strong>Portage Central High School</strong>Portage</span></li>
-          <li class="reveal-up" style="--d: .24s"><img src="assets/ball.svg" alt="" width="22" height="22" /><span><strong>Kalamazoo Country Club</strong>Kalamazoo</span></li>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal-up">Bins live at</span>
+          <h2 id="where-title" class="reveal-up" style="--d: .05s">Where we collect</h2>
+        </div>
+        <ul class="place-grid">
+          <li class="place reveal-up" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg></span><span><strong>Maple YMCA</strong>Kalamazoo</span></li>
+          <li class="place reveal-up" style="--d: .06s" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg></span><span><strong>Portage YMCA</strong>Portage</span></li>
+          <li class="place reveal-up" style="--d: .12s" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg></span><span><strong>Portage Central HS</strong>Portage</span></li>
+          <li class="place reveal-up" style="--d: .18s" data-spot><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg></span><span><strong>Kalamazoo Country Club</strong>Kalamazoo</span></li>
         </ul>
       </div>
     </section>
@@ -208,19 +225,19 @@
     <!-- Founders -->
     <section class="section founders tint" aria-labelledby="founders-title">
       <div class="wrap founders-grid">
-        <div class="founders-copy">
-          <h2 id="founders-title" class="reveal-up">Started by two players from Portage</h2>
-          <p class="reveal-up" style="--d: .08s">Aayush and Ryan, students at Portage Central, founded The Second Serve in August 2026 to make the sport they love more sustainable.</p>
-          <a class="text-link reveal-up" style="--d: .12s" href="founders.html">Meet the founders</a>
+        <div class="section-head">
+          <span class="eyebrow reveal-up">Founded Aug 2026</span>
+          <h2 id="founders-title" class="reveal-up" style="--d: .05s">Two players from Portage</h2>
+          <a class="pill-link reveal-up" style="--d: .1s" href="founders.html">Meet them<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
         </div>
-        <div class="founder-cards">
-          <figure class="founder reveal-up" data-tilt>
-            <img class="founder-photo" src="assets/aayush-800.jpg" alt="Aayush Paul" loading="lazy" width="800" height="1000" />
-            <figcaption><strong>Aayush Paul</strong><span>Media, outreach and shipping</span></figcaption>
+        <div class="person-grid">
+          <figure class="person reveal-up" data-tilt>
+            <img src="assets/aayush-800.jpg" alt="Aayush Paul" loading="lazy" width="800" height="1000" />
+            <figcaption><strong>Aayush Paul</strong><span class="tag-chip">Media · Shipping</span></figcaption>
           </figure>
-          <figure class="founder reveal-up" style="--d: .1s" data-tilt>
-            <img class="founder-photo" src="assets/ryan-800.jpg" alt="Ryan Fan" loading="lazy" width="800" height="1000" />
-            <figcaption><strong>Ryan Fan</strong><span>Finance and operations</span></figcaption>
+          <figure class="person reveal-up" style="--d: .1s" data-tilt>
+            <img src="assets/ryan-800.jpg" alt="Ryan Fan" loading="lazy" width="800" height="1000" />
+            <figcaption><strong>Ryan Fan</strong><span class="tag-chip">Finance · Ops</span></figcaption>
           </figure>
         </div>
       </div>
@@ -229,23 +246,23 @@
     <!-- FAQ -->
     <section class="section faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
-        <h2 id="faq-title" class="reveal-up">Questions</h2>
+        <h2 id="faq-title" class="reveal-up">Quick answers</h2>
         <div class="faq-list" data-faq>
           <details open>
             <summary>Does it cost my facility anything?</summary>
-            <div class="faq-body"><p>No. Pickup and shipping are free. Donations and sponsors cover our boxes and shipping labels.</p></div>
+            <div class="faq-body"><p>No. Donations and sponsors cover boxes and shipping.</p></div>
           </details>
           <details>
             <summary>What happens to the balls?</summary>
-            <div class="faq-body"><p>RecycleBalls removes the felt and grinds the rubber into material for playgrounds, horse arenas and new tennis courts.</p></div>
+            <div class="faq-body"><p>RecycleBalls strips the felt and grinds the rubber into playground, arena and court surfaces.</p></div>
           </details>
           <details>
             <summary>Where do you collect?</summary>
-            <div class="faq-body"><p>Southwest Michigan for now, and we’re expanding within the state. If your facility is in Michigan, reach out.</p></div>
+            <div class="faq-body"><p>Southwest Michigan, expanding across the state.</p></div>
           </details>
           <details>
             <summary>Who handles donations?</summary>
-            <div class="faq-body"><p>Donations go through HCB, our fiscal sponsor, which is part of The Hack Foundation, a 501(c)(3) nonprofit.</p></div>
+            <div class="faq-body"><p>HCB, our fiscal sponsor, part of The Hack Foundation, a 501(c)(3).</p></div>
           </details>
         </div>
       </div>
@@ -255,12 +272,12 @@
     <section class="cta-band">
       <div class="wrap cta-grid">
         <div>
-          <h2 class="reveal-up">Run a tennis facility in Michigan?</h2>
-          <p class="reveal-up" style="--d: .08s">Tell us roughly how many balls you go through. We’ll take it from there.</p>
+          <h2 class="reveal-up">Run a tennis facility?</h2>
+          <p class="reveal-up" style="--d: .08s">We’ll handle the rest.</p>
         </div>
         <div class="cta-actions reveal-up" style="--d: .12s">
           <a href="partner.html" class="btn btn-court btn-lg btn-fx" data-magnet><span class="btn-fill" aria-hidden="true"></span><span class="btn-text">Partner with us</span></a>
-          <a href="sms:+12693654194" class="btn btn-outline-court btn-lg">Text (269) 365-4194</a>
+          <a href="sms:+12693654194" class="btn btn-outline-court btn-lg"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>Text us</a>
         </div>
       </div>
     </section>
