@@ -76,13 +76,33 @@ def page(fname,title,body,cur=None):
  </div>
 </section>'''
         body=_re.sub(r'<section class="hero wrap">.*?</section>',lambda m:h9,body,count=1,flags=_re.S)
+    HV=os.environ.get("HV","")
+    if THEME=="m9" and HV and '<section class="hero wrap' in body:
+        import re as _re
+        P='<div class="hv-partners"><span>Bins at</span><ul><li>Maple YMCA</li><li>Portage YMCA</li><li>Portage Central HS</li><li>Kalamazoo Country Club</li></ul></div>'
+        BTN=f'<div class="acts"><a class="btn btn-dark" href="partner.html">Partner your facility {ARW}</a><a class="btn btn-line" href="donate.html">Donate</a></div>'
+        H1='<h1 class="display h-xl">Every ball gets a <span class="hl">second serve.</span></h1>'
+        if HV=="a":
+            hv=f'''<section class="hero wrap hv hv-a"><div class="hva-top"><span class="kicker"><span class="dot"></span>Free tennis ball recycling in Michigan</span>{H1}</div>
+ <div class="hva-big" data-ground><dl class="hero-stats"><div class="s1"><dt>balls recycled so far</dt><dd>1,150</dd></div><div><dt>partner sites</dt><dd>4</dd></div><div><dt>raised</dt><dd>$380</dd></div></dl>
+ <div class="hva-side"><p class="lede">We collect used balls from courts and clubs for free, and ship every one to be recycled.</p>{BTN}</div></div>
+ <div class="hva-row"><figure><img src="{A}hero-1400.jpg" alt="Founders Aayush and Ryan with boxes of balls"></figure><figure><img src="{A}packing.jpg" alt="Packing a box of 250 balls"></figure><figure><img src="{A}boxes.jpg" alt="Boxes of collected balls"></figure></div></section>'''
+        elif HV=="b":
+            hv=f'''<section class="hero hv hv-b"><div class="hvb-panel"><span class="kicker"><span class="dot"></span>Free tennis ball recycling in Michigan</span>{H1}<p class="lede">We collect used balls from courts and clubs for free, and ship every one to be recycled.</p>{BTN}
+ <dl class="hero-stats" data-ground><div><dt>Balls recycled</dt><dd>1,150</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Raised</dt><dd>$380</dd></div></dl></div>
+ <figure class="hvb-photo"><img src="{A}hero-1400.jpg" alt="Founders Aayush and Ryan with boxes of balls"><figcaption>Founders Aayush &amp; Ryan, pickup day</figcaption></figure></section>'''
+        else:
+            hv=f'''<section class="hero wrap hv hv-c"><div class="hvc-top"><span class="kicker"><span class="dot"></span>Free tennis ball recycling in Michigan</span>{H1}<p class="lede">We collect used balls from courts and clubs for free, and ship every one to be recycled.</p>{BTN}</div>
+ <div class="hvc-card" data-ground><figure><img src="{A}hero-1400.jpg" alt="Founders Aayush and Ryan with boxes of balls"></figure>
+ <dl class="hero-stats"><div><dt>Balls recycled</dt><dd>1,150</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Raised</dt><dd>$380</dd></div></dl></div>{P}</section>'''
+        body=_re.sub(r'<section class="hero wrap.*?</section>',lambda m:hv,body,count=1,flags=_re.S)
     if THEME=="m8":
         body=body.replace('<section class="hero wrap">',f'<section class="hero wrap"><figure class="hero-bg" aria-hidden="true"><img src="{A}hero-1400.jpg" alt=""></figure>',1)
         body=body.replace('<section class="sec wrap problem" aria-labelledby="pb">',f'<section class="sec wrap problem" aria-labelledby="pb"><figure class="pb-bg" aria-hidden="true"><img src="{A}Balls2.jpg" alt=""></figure>',1)
         reel="".join(f'<img src="{A}{f}" alt="" loading="lazy">' for f in ["hero-1400.jpg","bin-court.jpg","Balls1.jpg","packing.jpg","boxes.jpg","Balls2.jpg"])
         body=body.replace('<section class="sec wrap" aria-labelledby="q-t"',f'<section class="reel" aria-label="Photos from our pickups"><div class="reel-track">{reel}{reel}</div></section>\n<section class="sec wrap" aria-labelledby="q-t"',1)
     if THEME.startswith("m"):
-        CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6","m7","m8","m9") else "")+(f'<link rel="stylesheet" href="{CSS}tone-5.css">' if THEME in ("m7","m8","m9") else "")+(f'<link rel="stylesheet" href="{CSS}tone-7.css">' if THEME in ("m8","m9") else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
+        CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6","m7","m8","m9") else "")+(f'<link rel="stylesheet" href="{CSS}tone-5.css">' if THEME in ("m7","m8","m9") else "")+(f'<link rel="stylesheet" href="{CSS}tone-7.css">' if THEME in ("m8","m9") else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'+(f'<link rel="stylesheet" href="{CSS}hero-{os.environ["HV"]}.css">' if os.environ.get("HV") else "")
         body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second').replace('balls<br>recycled','balls recycled')
     else:
         CSSLINKS=f'<link rel="stylesheet" href="{CSS}v2.css">'+("" if THEME=="a" else f'<link rel="stylesheet" href="{CSS}theme-{THEME}.css">')
