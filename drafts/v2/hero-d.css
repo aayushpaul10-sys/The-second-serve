@@ -1,0 +1,18 @@
+/* Hero D: draft A's big number, set on the court-and-bin photo */
+.hv-d{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,72px);align-items:center!important;padding-block:clamp(40px,5vw,72px)!important;text-align:left}
+.hvd-copy{display:grid;gap:24px;justify-items:start}
+.hv-d h1{font-size:clamp(3rem,5.6vw,5rem);line-height:1;max-width:10ch;margin:0}
+.hv-d .hl{font-style:italic;background:linear-gradient(transparent 62%,var(--ball) 62%,var(--ball) 90%,transparent 90%)}
+.hv-d .lede{max-width:30ch;margin:0;font-size:1.12rem}.hv-d .acts{margin:0}
+.hvd-ground{width:100%;height:1px}
+.hvd-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:var(--shadow);isolation:isolate}
+.hvd-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 64%;z-index:-2}
+.hvd-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,34,26,0) 38%,rgba(18,34,26,.88) 100%)}
+.hv-d .hero-stats{position:absolute;left:0;right:0;bottom:0;display:grid!important;grid-template-columns:auto 1fr 1fr!important;align-items:end;gap:0 28px!important;padding:28px 30px!important;margin:0}
+.hv-d .hero-stats div{display:flex;flex-direction:column;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+.hv-d .hero-stats dd{margin:0!important;color:#fff!important;font-size:2.2rem!important;line-height:1}
+.hv-d .hero-stats dt{color:rgba(255,255,255,.75)!important;margin-top:6px;font-size:.85rem}
+.hv-d .hero-stats .s1 dd{font-size:clamp(4.5rem,8vw,7rem)!important;letter-spacing:-.04em;color:var(--ball)!important;line-height:.85}
+.hv-d .hero-stats .s2,.hv-d .hero-stats .s3{padding-left:22px!important;border-left:1px solid rgba(255,255,255,.25)}
+.hvd-photo figcaption{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.8rem;font-weight:600;padding:6px 11px;border-radius:8px}
+@media (max-width:860px){.hv-d{grid-template-columns:1fr;gap:28px}.hvd-photo{aspect-ratio:3/4.2}.hvd-photo>img{object-position:42% 40%}.hvd-photo::after{background:linear-gradient(180deg,rgba(18,34,26,0) 45%,rgba(18,34,26,.92) 78%)}.hv-d .hero-stats{grid-template-columns:1fr 1fr!important;gap:14px 18px!important;padding:20px!important}.hv-d .hero-stats .s1{grid-column:1/-1}.hv-d .hero-stats .s2{padding-left:0!important;border-left:0}.hv-d .hero-stats dd{font-size:1.7rem!important}}
