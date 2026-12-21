@@ -20,7 +20,7 @@ ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"
 BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
 NAV=[("about.html","About"),("index.html#how","How it works"),("our-work.html","Our work"),("founders.html","Founders"),("sponsors.html","Sponsors")]
 def page(fname,title,body,cur=None):
-    SCRIPT='<script src="../prog.js"></script>' if THEME=="m7" else ""
+    SCRIPT=(f'<script src="{CSS}prog.js"></script>' if THEME=="m7" else "")+f'<script src="{CSS}fx.js"></script>'
     if THEME=="m7" and '<ol class="steps">' in body:
         import re as _re
         prog=f'''<div class="how-grid">
@@ -191,7 +191,7 @@ about=phero("About us",'Less trash.<br>More <span class="hl">tennis.</span>',"A 
 </section>
 {CTA}'''
 
-ourwork=phero("Our work",'Every ball,<br><span class="hl">by hand.</span>',"Photos from our pickups and shipments, plus proof of everything we’ve sent to RecycleBalls.")+f'''
+ourwork=phero("Our work",'Every ball, <span class="hl">by hand.</span>',"Photos from our pickups and shipments, plus proof of everything we’ve sent to RecycleBalls.")+f'''
 {NUMS}
 <section class="sec wrap"><div class="gallery">
  <figure class="ph"><img src="{A}hero-1400.jpg" alt="The founders with boxes of collected balls" loading="lazy"></figure>
