@@ -14,7 +14,7 @@ if(hero&&ballSrc&&!reduce&&hero.animate){
   inner.append(ball);outer.append(inner);
   if(getComputedStyle(hero).position==='static')hero.style.position='relative';
   hero.append(outer);
-  const w=hero.clientWidth,h=hero.clientHeight,strip=hero.querySelector('.strip-wrap,.hero-stats');
+  const w=hero.clientWidth,h=hero.clientHeight,strip=hero.querySelector('[data-ground]')||hero.querySelector('.strip-wrap,.hero-stats');
   const ground=(strip?strip.getBoundingClientRect().top-hero.getBoundingClientRect().top:h-60)-size-10;
   const x=f=>`translateX(${(w*f-size/2).toFixed(1)}px)`,y=v=>`translateY(${v.toFixed(1)}px)`,d=2300;
   outer.animate([{transform:`translateX(${-size*2}px)`},{transform:x(.32),offset:.42},{transform:x(.43),offset:.8},{transform:x(.48)}],{duration:d,fill:'forwards'});

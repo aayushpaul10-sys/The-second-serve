@@ -13,6 +13,7 @@ FONTS={"a":"family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&fa
 "m4":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "m5":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "m6":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
+"m9":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "m8":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "m7":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "f":"family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=DM+Sans:opsz,wght@9..40,400..700"}
@@ -38,9 +39,9 @@ BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
 NAV=[("about.html","About"),("index.html#how","How it works"),("our-work.html","Our work"),("founders.html","Founders"),("sponsors.html","Sponsors")]
 def page(fname,title,body,cur=None):
     JS=os.environ.get("JSDIR",CSS)
-    SCRIPT=(f'<script src="{JS}prog.js"></script>' if THEME in ("m7","m8") else "")+f'<script src="{JS}fx.js"></script>'
+    SCRIPT=(f'<script src="{JS}prog.js"></script>' if THEME in ("m7","m8","m9") else "")+f'<script src="{JS}fx.js"></script>'
     if LIVE: SCRIPT+=BEACON
-    if THEME in ("m7","m8") and '<ol class="steps">' in body:
+    if THEME in ("m7","m8","m9") and '<ol class="steps">' in body:
         import re as _re
         prog=f'''<div class="how-grid">
  <div class="how-media" aria-hidden="true"><div class="how-frame">
@@ -58,13 +59,30 @@ def page(fname,title,body,cur=None):
         body=_re.sub(r'<ol class="steps">.*?</ol>',lambda m:prog,body,flags=_re.S)
         stats='''<dl class="hero-stats"><div><dt>Balls recycled</dt><dd>1,150</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Money raised</dt><dd>$380</dd></div></dl>'''
         body=body.replace('<div class="strip-wrap">',stats+'<div class="strip-wrap">',1)
+    if THEME=="m9" and '<section class="hero wrap">' in body:
+        import re as _re
+        h9=f'''<section class="hero wrap h9">
+ <div class="h9-copy">
+  <span class="kicker"><span class="dot"></span>Free tennis ball recycling in Michigan</span>
+  <h1 class="display h-xl">Every ball gets a <span class="hl">second serve.</span></h1>
+  <p class="lede">We collect used balls from courts and clubs for free, and ship every one to be recycled.</p>
+  <div class="acts"><a class="btn btn-dark" href="partner.html">Partner your facility {ARW}</a><a class="btn btn-line" href="donate.html">Donate</a></div>
+  <div class="h9-partners" data-ground><span>Bins at</span><ul><li>Maple YMCA</li><li>Portage YMCA</li><li>Portage Central HS</li><li>Kalamazoo Country Club</li></ul></div>
+ </div>
+ <div class="h9-media">
+  <figure class="h9-photo"><img src="{A}hero-1400.jpg" alt="Founders Aayush and Ryan with two boxes of collected tennis balls"></figure>
+  <figure class="h9-inset"><img src="{A}packing.jpg" alt="Packing a box of 250 balls"><figcaption>250 balls a box</figcaption></figure>
+  <dl class="hero-stats h9-stats"><div class="s1"><dt>Balls recycled</dt><dd>1,150</dd></div><div class="s2"><dt>Partner sites</dt><dd>4</dd></div><div class="s3"><dt>Money raised</dt><dd>$380</dd></div></dl>
+ </div>
+</section>'''
+        body=_re.sub(r'<section class="hero wrap">.*?</section>',lambda m:h9,body,count=1,flags=_re.S)
     if THEME=="m8":
         body=body.replace('<section class="hero wrap">',f'<section class="hero wrap"><figure class="hero-bg" aria-hidden="true"><img src="{A}hero-1400.jpg" alt=""></figure>',1)
         body=body.replace('<section class="sec wrap problem" aria-labelledby="pb">',f'<section class="sec wrap problem" aria-labelledby="pb"><figure class="pb-bg" aria-hidden="true"><img src="{A}Balls2.jpg" alt=""></figure>',1)
         reel="".join(f'<img src="{A}{f}" alt="" loading="lazy">' for f in ["hero-1400.jpg","bin-court.jpg","Balls1.jpg","packing.jpg","boxes.jpg","Balls2.jpg"])
         body=body.replace('<section class="sec wrap" aria-labelledby="q-t"',f'<section class="reel" aria-label="Photos from our pickups"><div class="reel-track">{reel}{reel}</div></section>\n<section class="sec wrap" aria-labelledby="q-t"',1)
     if THEME.startswith("m"):
-        CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6","m7","m8") else "")+(f'<link rel="stylesheet" href="{CSS}tone-5.css">' if THEME in ("m7","m8") else "")+(f'<link rel="stylesheet" href="{CSS}tone-7.css">' if THEME=="m8" else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
+        CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6","m7","m8","m9") else "")+(f'<link rel="stylesheet" href="{CSS}tone-5.css">' if THEME in ("m7","m8","m9") else "")+(f'<link rel="stylesheet" href="{CSS}tone-7.css">' if THEME in ("m8","m9") else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
         body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second').replace('balls<br>recycled','balls recycled')
     else:
         CSSLINKS=f'<link rel="stylesheet" href="{CSS}v2.css">'+("" if THEME=="a" else f'<link rel="stylesheet" href="{CSS}theme-{THEME}.css">')
@@ -105,7 +123,7 @@ NUMS='''<section class="numbers" aria-label="Our numbers so far"><div class="wra
  <div class="num"><b>4</b><span>partner facilities</span></div>
  <div class="num"><b>$380</b><span>money raised</span></div>
 </div></section>'''
-if THEME in ("d","m2","m7","m8"):
+if THEME in ("d","m2","m7","m8","m9"):
     NUMS=f'''<section class="impact" aria-labelledby="imp-t"><div class="wrap">
  <div class="imp-head"><div><span class="kicker"><span class="dot"></span>Impact report · updated Dec 2026</span><h2 id="imp-t" class="display h-md" style="margin-top:12px">What we’ve kept out of landfills</h2></div><a class="link" href="proof.html">See labels and receipts {ARW}</a></div>
  <div class="imp-grid">
