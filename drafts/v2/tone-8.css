@@ -17,10 +17,6 @@
 .hero-stats div:first-child{background:var(--ball);border-color:var(--ball)}
 .hero-stats div:first-child dt,.hero-stats div:first-child dd{color:var(--court)}
 .hero-stats dt{color:rgba(255,255,255,.75)}.hero-stats dd{color:#fff}
-/* impact: big number sits on a photo */
-.kpi.big{position:relative;overflow:hidden;isolation:isolate;min-height:320px}
-.kbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.kpi.big::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,56,43,.25),rgba(30,56,43,.92))}
 /* why it matters: full photo band */
 .problem{position:relative;isolation:isolate;border-radius:32px;overflow:hidden;padding:clamp(40px,6vw,80px)!important;margin-block:var(--sec);color:#fff}
 .pb-bg{position:absolute;inset:0;margin:0;z-index:-1}.pb-bg img{width:100%;height:100%;object-fit:cover}
@@ -28,29 +24,23 @@
 .problem .giant,.problem .giant small{color:#fff}.problem .giant small{color:var(--ball)}
 .problem .kicker{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
 .problem-row{border-color:rgba(255,255,255,.2)}.problem-row h2{color:#fff!important}.problem .src{color:rgba(255,255,255,.65)}
-/* roles: photo cards */
-.roles{grid-template-columns:repeat(3,1fr)!important;gap:16px!important;border:0!important}
-.role.has-bg{position:relative;isolation:isolate;overflow:hidden;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end;min-height:380px!important;padding:26px!important;border-radius:24px!important;border:0!important;color:#fff}
-.role.has-bg>div{flex-direction:column!important;gap:6px!important;flex:0!important}
-.rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
-.role.has-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,34,26,0) 25%,rgba(18,34,26,.9))}
-.role.has-bg:hover .rbg{transform:scale(1.05)}
-.role.has-bg h3,.role.has-bg .go{color:#fff!important}.role.has-bg p{color:rgba(255,255,255,.82)!important}
-.role.has-bg .go{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
-.role.r-ball.has-bg::before{background:linear-gradient(180deg,rgba(195,229,54,0) 25%,rgba(30,56,43,.92))}
 /* photo reel */
 .reel{overflow:hidden;padding-block:8px var(--sec)}
 .reel-track{display:flex;gap:16px;width:max-content;animation:reel 50s linear infinite}
 .reel img{height:clamp(180px,22vw,280px);aspect-ratio:4/3;object-fit:cover;border-radius:20px;flex:none}
+/* roles: simple colour cards, no photos */
+.roles{grid-template-columns:repeat(3,1fr)!important;gap:16px!important;border:0!important}
+.role{flex-direction:column!important;align-items:stretch!important;justify-content:space-between;min-height:220px!important;padding:26px!important;border-radius:24px!important;border:0!important;box-shadow:var(--shadow)!important}
+.role>div{flex-direction:column!important;gap:6px!important;align-items:flex-start!important}
+.role.r-court{background:var(--court)!important}.role.r-court h3,.role.r-court .go{color:#fff!important}.role.r-court p{color:rgba(255,255,255,.78)!important}
+.role.r-ball{background:var(--ball)!important}.role.r-ball p{color:#2c3d17!important}
+.role.r-paper{background:var(--card)!important}
 .reel:hover .reel-track{animation-play-state:paused}
 @keyframes reel{to{transform:translateX(-50%)}}
-/* closing call: photo behind */
-.cta-in{position:relative;isolation:isolate;overflow:hidden}
-.cbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.cta-in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,34,26,.95),rgba(18,34,26,.55))}
 @media (max-width:860px){
+ .roles{grid-template-columns:1fr!important}.role{min-height:0!important}
  .hero{min-height:0;padding-top:160px!important;border-radius:24px}
  .hero-top{grid-template-columns:1fr!important}
- .roles{grid-template-columns:1fr!important}.role.has-bg{min-height:300px!important}
+ .where-photo{display:none}
 }
-@media (prefers-reduced-motion:reduce){.hero-bg img{animation:none;transform:none}.reel-track{animation:none}.rbg{transition:none}}
+@media (prefers-reduced-motion:reduce){.hero-bg img{animation:none;transform:none}.reel-track{animation:none}}

@@ -42,13 +42,9 @@ def page(fname,title,body,cur=None):
         body=body.replace('<div class="strip-wrap">',stats+'<div class="strip-wrap">',1)
     if THEME=="m8":
         body=body.replace('<section class="hero wrap">',f'<section class="hero wrap"><figure class="hero-bg" aria-hidden="true"><img src="{A}hero-1400.jpg" alt=""></figure>',1)
-        body=body.replace('<div class="kpi big">',f'<div class="kpi big"><img class="kbg" src="{A}Balls1.jpg" alt="" aria-hidden="true">',1)
         body=body.replace('<section class="sec wrap problem" aria-labelledby="pb">',f'<section class="sec wrap problem" aria-labelledby="pb"><figure class="pb-bg" aria-hidden="true"><img src="{A}Balls2.jpg" alt=""></figure>',1)
-        for cls,href,img in (("r-court","partner.html","bin-court.jpg"),("r-ball","#where","bin-front.jpg"),("r-paper","sponsors.html","boxes.jpg")):
-            body=body.replace(f'<a class="role {cls}" href="{href}"><div>',f'<a class="role {cls} has-bg" href="{href}"><img class="rbg" src="{A}{img}" alt="" aria-hidden="true"><div>',1)
-        reel="".join(f'<img src="{A}{f}" alt="" loading="lazy">' for f in ["hero-1400.jpg","bin-court.jpg","Balls1.jpg","packing.jpg","bin-front.jpg","boxes.jpg","Balls2.jpg"])
+        reel="".join(f'<img src="{A}{f}" alt="" loading="lazy">' for f in ["hero-1400.jpg","bin-court.jpg","Balls1.jpg","packing.jpg","boxes.jpg","Balls2.jpg"])
         body=body.replace('<section class="sec wrap" aria-labelledby="q-t"',f'<section class="reel" aria-label="Photos from our pickups"><div class="reel-track">{reel}{reel}</div></section>\n<section class="sec wrap" aria-labelledby="q-t"',1)
-        body=body.replace('<section class="cta on-dark"><div class="wrap cta-in">',f'<section class="cta on-dark"><div class="wrap cta-in"><img class="cbg" src="{A}bin-court.jpg" alt="" aria-hidden="true">',1)
     if THEME.startswith("m"):
         CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6","m7","m8") else "")+(f'<link rel="stylesheet" href="{CSS}tone-5.css">' if THEME in ("m7","m8") else "")+(f'<link rel="stylesheet" href="{CSS}tone-7.css">' if THEME=="m8" else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
         body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second').replace('balls<br>recycled','balls recycled')
