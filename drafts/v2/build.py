@@ -37,7 +37,7 @@ def page(fname,title,body,cur=None):
  </ol></div>
 </div>'''
         body=_re.sub(r'<ol class="steps">.*?</ol>',lambda m:prog,body,flags=_re.S)
-        stats='''<dl class="hero-stats"><div><dt>Balls recycled</dt><dd>1,150</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Cost to facilities</dt><dd>$0</dd></div></dl>'''
+        stats='''<dl class="hero-stats"><div><dt>Balls recycled</dt><dd>1,150</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Money raised</dt><dd>$380</dd></div></dl>'''
         body=body.replace('<div class="strip-wrap">',stats+'<div class="strip-wrap">',1)
     if THEME.startswith("m"):
         CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6","m7") else "")+(f'<link rel="stylesheet" href="{CSS}tone-5.css">' if THEME=="m7" else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
@@ -79,7 +79,7 @@ CTA=f'''<section class="cta on-dark"><div class="wrap cta-in">
 NUMS='''<section class="numbers" aria-label="Our numbers so far"><div class="wrap num-row">
  <div class="num"><b>1,150</b><span>balls recycled</span></div>
  <div class="num"><b>4</b><span>partner facilities</span></div>
- <div class="num"><b>$0</b><span>cost to facilities</span></div>
+ <div class="num"><b>$380</b><span>money raised</span></div>
 </div></section>'''
 if THEME in ("d","m2","m7"):
     NUMS=f'''<section class="impact" aria-labelledby="imp-t"><div class="wrap">
@@ -87,7 +87,7 @@ if THEME in ("d","m2","m7"):
  <div class="imp-grid">
   <div class="kpi big"><span class="k-l">Balls recycled</span><b>1,150</b><span class="k-s">since August 2026</span></div>
   <div class="kpi"><span class="k-l">Partner sites</span><b>4</b><span class="k-s">YMCAs, a school and a club</span></div>
-  <div class="kpi"><span class="k-l">Cost to facilities</span><b>$0</b><span class="k-s">Donations and sponsors cover it</span></div>
+  <div class="kpi"><span class="k-l">Money raised</span><b>$380</b><span class="k-s">Pays for boxes and labels</span></div>
   <div class="kpi map"><span class="k-l">Where the bins are</span>
    <svg viewBox="0 0 320 220" role="img" aria-label="Sketch map: two sites in Kalamazoo, two in Portage">
     <rect x="0" y="0" width="320" height="220" rx="10" fill="#EEF3E2"/>
