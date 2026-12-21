@@ -1,0 +1,15 @@
+/* Community + Impact hybrid: community board layout (tone-1 + tone-5) with the impact numbers dashboard */
+.impact{background:var(--tint);padding-block:var(--sec)}
+.imp-head .kicker{background:var(--card)}
+.imp-grid{gap:16px}
+.kpi{border:0;border-radius:20px;box-shadow:var(--shadow);padding:26px}
+.kpi b{font-family:var(--display);font-weight:500;letter-spacing:-.02em;font-size:2.6rem}
+.kpi.big{background:var(--court)}
+.kpi.big b{color:#fff;font-size:clamp(4rem,7vw,6.2rem)}
+.kpi.big .k-l,.kpi.big .k-s{color:rgba(255,255,255,.75)}
+.kpi.big .kbar{background:rgba(255,255,255,.18)}.kpi.big .kbar i{background:var(--ball)}
+.k-l{font-weight:600;color:var(--head)}
+.kpi:nth-child(5){background:var(--ball)}.kpi:nth-child(5) .k-l,.kpi:nth-child(5) .k-s{color:#2c3d17}
+.numbers{display:none}
+.sticker{display:flex;gap:8px;align-items:baseline}
+#how{box-shadow:none;clip-path:none;background:transparent}
