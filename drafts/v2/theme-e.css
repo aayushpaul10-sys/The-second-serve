@@ -1,5 +1,5 @@
 /* Style B: Night match. Dark court, sharp edges, stadium type. Same bin colors. */
-:root{--display:"Big Shoulders Display",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--r:0px;--r-sm:0px;--muted:rgba(244,241,232,.72);--line:rgba(244,241,232,.16)}
+:root{--display:"Anton",Impact,sans-serif;--body:"Barlow",system-ui,sans-serif;--r:0px;--r-sm:0px;--muted:rgba(244,241,232,.72);--line:rgba(244,241,232,.16)}
 body{background:var(--court-deep);color:var(--cream)}
 h1,h2,h3{color:var(--cream)}
 .display{font-variation-settings:normal;font-weight:900;letter-spacing:-.01em;line-height:.86}
@@ -94,3 +94,18 @@ h1,h2,h3{color:var(--cream)}
 .sticker{transform:rotate(-8deg) skewX(-6deg)}
 .cta{background:var(--ball);position:relative;overflow:hidden}
 .cta h2{font-size:clamp(3.4rem,9vw,8.6rem)}
+
+/* polish */
+.display,.giant,.step h3,.role h3,.num b,.places strong,.fcard strong,.sticker b,.fact dd,.mini-steps h3,.contact strong,.social strong,.raised b{font-family:var(--display);font-weight:400;letter-spacing:.005em;text-transform:uppercase}
+.h-xl{font-size:clamp(3.4rem,8.6vw,8.8rem);line-height:.9}
+.h-md{font-size:clamp(2.2rem,4.4vw,4rem)}
+.kicker,.btn,.tag,.chip,.nav a,.num span,.link,.k-l{font-family:"Barlow Condensed",var(--body);font-weight:700;letter-spacing:.12em}
+.btn{font-size:1rem}
+.lede{font-size:1.15rem}
+.giant{font-size:clamp(7rem,22vw,20rem)}
+.step h3{font-size:clamp(2.4rem,3.8vw,3.4rem)}
+.ph,.step{position:relative}
+.step::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--ball);z-index:3}
+.hero{position:relative}
+.foot-word{font-family:var(--display);font-weight:400}
+.faq summary{font-weight:600;font-size:1.2rem}

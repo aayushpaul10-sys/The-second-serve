@@ -1,5 +1,5 @@
 /* Direction 2: Impact / climate org. White, data-forward, clean sans, same bin colors. */
-:root{--display:"IBM Plex Sans",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--r:12px;--r-sm:10px;--cream:#FFFFFF;--paper:#F6F8F2;--muted:#4A5850;--rule:#DCE3D6}
+:root{--display:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;--mono:"Manrope",system-ui,sans-serif;--r:12px;--r-sm:10px;--cream:#FFFFFF;--paper:#F6F8F2;--muted:#4A5850;--rule:#DCE3D6}
 body{background:#fff}
 .display{font-weight:700;text-transform:none;letter-spacing:-.025em;line-height:1.02;font-variation-settings:normal}
 .h-xl{font-size:clamp(2.8rem,6.4vw,6rem)}
@@ -53,3 +53,16 @@ body{background:#fff}
 .pins{columns:1;line-height:2;font-size:1rem}
 @media (max-width:860px){.kpi.map{grid-template-columns:1fr}.kpi.map svg{grid-row:auto}}
 .kpi b{font-family:var(--body);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+
+/* polish */
+.display{font-weight:800;letter-spacing:-.04em}
+.kicker{font-weight:700;letter-spacing:0;font-size:.85rem;color:var(--court);background:#EEF5E0;padding:7px 12px;border-radius:999px}
+.kpi{box-shadow:0 1px 2px rgba(30,56,43,.05),0 12px 28px -20px rgba(30,56,43,.35)}
+.kpi b,.giant,.sticker b,.num b{font-family:var(--body);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.k-l{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tag,.chip,.sticker span{font-family:var(--body);font-weight:700}
+.step,.role,.ph,.fcard,.panel{box-shadow:0 18px 40px -28px rgba(30,56,43,.5)}
+.places .n{font-family:var(--body);font-weight:800}
+.giant small{font-weight:700}
+.btn{font-weight:700}
+.on-dark .kicker{background:rgba(195,229,54,.14);color:var(--ball)}

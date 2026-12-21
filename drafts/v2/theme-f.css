@@ -1,0 +1,36 @@
+/* Direction 1: Friendly community. Warm soft serif headlines, cream, rounded, ball-yellow marker highlights. */
+:root{--display:"Fraunces",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--r:28px;--r-sm:18px;--cream:#F6F2E7;--paper:#FFFDF7}
+body{background:var(--cream);font-size:17.5px}
+.display{font-family:var(--display);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:700;text-transform:none;letter-spacing:-.035em;line-height:.98}
+.h-xl{font-size:clamp(3rem,7.6vw,7.6rem)}
+.h-lg{font-size:clamp(2.4rem,5vw,4.6rem)}
+.h-md{font-size:clamp(2rem,3.6vw,3.2rem)}
+.hl{font-style:italic;font-weight:600}
+.hl::after{height:.32em;bottom:.06em;border-radius:.2em;opacity:.95;transform:rotate(-1.2deg)}
+.kicker{font-size:.9rem;letter-spacing:0;text-transform:none;font-weight:700;background:var(--paper);padding:8px 14px 8px 10px;border-radius:999px;box-shadow:0 1px 0 rgba(30,56,43,.08),inset 0 0 0 1px rgba(30,56,43,.1)}
+.on-dark .kicker{background:rgba(244,241,232,.1);box-shadow:none}
+.lede{font-size:clamp(1.08rem,1.35vw,1.22rem)}
+.btn{font-weight:700;box-shadow:0 8px 20px -12px rgba(30,56,43,.6)}
+.btn-line{box-shadow:none}
+.hdr{height:84px}
+.brand{font-size:1.2rem}
+.nav a{font-weight:500}
+.ph,.step,.fcard,.where-photo,.phero-photo{box-shadow:0 24px 40px -28px rgba(30,56,43,.55)}
+.tag{font-weight:600;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
+.sticker{width:156px;height:156px}
+.sticker b,.num b,.giant,.step h3,.role h3,.places strong,.fcard strong,.fact dd,.mini-steps h3,.contact strong,.social strong,.raised b{font-family:var(--display);font-variation-settings:"SOFT" 100,"opsz" 144;text-transform:none;letter-spacing:-.03em;font-weight:700}
+.numbers{border-radius:var(--r);margin:0 var(--g);max-width:calc(var(--wrap) - 2*var(--g));margin-inline:auto}
+.num{border-left:0;padding-left:0;text-align:center}
+.num b{font-size:clamp(3rem,5.6vw,5.2rem)}
+.giant{font-size:clamp(6rem,20vw,18rem);font-style:italic}
+.problem-row{border-top:2px dashed rgba(30,56,43,.3)}
+.step h3{font-size:clamp(2.2rem,3.4vw,3rem)}
+.role h3{font-size:clamp(2rem,3vw,2.6rem)}
+.role{min-height:260px}
+.r-paper{box-shadow:inset 0 0 0 2px rgba(30,56,43,.15)}
+.places strong{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:600}
+.fcard strong{font-size:1.5rem}
+.faq summary{font-weight:600;font-size:clamp(1.1rem,1.5vw,1.25rem)}
+.faq{border-top:2px solid rgba(30,56,43,.2)}
+.cta{border-radius:var(--r) var(--r) 0 0;margin-top:20px}
+.foot-word{font-family:var(--display);text-transform:none;font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.04em}
