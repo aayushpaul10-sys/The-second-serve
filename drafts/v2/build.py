@@ -1,0 +1,201 @@
+# Builds the v2 draft pages from shared header/footer. Run: python3 build.py
+import os
+D=os.path.dirname(os.path.abspath(__file__)); A="../../assets/"
+ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'
+BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
+NAV=[("about.html","About"),("index.html#how","How it works"),("our-work.html","Our work"),("founders.html","Founders"),("sponsors.html","Sponsors")]
+def page(fname,title,body,cur=None):
+    nav="".join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for h,t in NAV)
+    return f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} | The Second Serve (draft v2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="v2.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hdr-band"><header class="wrap hdr">
+ <a class="brand" href="index.html" aria-label="The Second Serve home">{BRAND}</a>
+ <nav class="nav" aria-label="Primary">{nav}</nav>
+ <div class="hdr-acts"><a class="btn btn-line btn-sm" href="donate.html">Donate</a><a class="btn btn-dark btn-sm" href="partner.html">Partner with us</a><button class="menu" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></div>
+</header></div>
+<main id="main">
+{body}
+</main>
+<footer class="foot on-dark"><div class="wrap">
+ <div class="foot-grid">
+  <div><a class="brand" href="index.html">{BRAND}</a><p>Free tennis ball recycling in Southwest Michigan. Recycling partner: <a style="display:inline;color:var(--ball)" href="https://www.recycleballs.org/">RecycleBalls</a>.</p></div>
+  <div><h2>Learn</h2><a href="about.html">About</a><a href="founders.html">Founders</a><a href="our-work.html">Our work</a></div>
+  <div><h2>Get involved</h2><a href="partner.html">Partner with us</a><a href="sponsors.html">Sponsors</a><a href="donate.html">Donate</a></div>
+  <div><h2>Contact</h2><a href="mailto:thesecondservemichigan@gmail.com">Email us</a><a href="https://www.instagram.com/the_secondserve/">Instagram</a><a href="https://www.tiktok.com/@the_secondserve">TikTok</a></div>
+ </div>
+ <div class="foot-word" aria-hidden="true">Second Serve</div>
+ <div class="foot-bottom"><span>Founded August 2026 in Portage, Michigan.</span><span>Every ball gets a second serve.</span></div>
+</div></footer>
+</body></html>'''
+
+CTA=f'''<section class="cta on-dark"><div class="wrap cta-in">
+ <h2 class="display h-lg">Run a tennis <em>facility?</em></h2>
+ <div class="acts"><a class="btn btn-ball" href="partner.html">Partner with us {ARW}</a><a class="btn btn-line" href="sms:+12693654194">Text (269) 365-4194</a></div>
+</div></section>'''
+NUMS='''<section class="numbers" aria-label="Our numbers so far"><div class="wrap num-row">
+ <div class="num"><b>1,150</b><span>balls collected</span></div>
+ <div class="num"><b>1,000</b><span>balls shipped to recycle</span></div>
+ <div class="num"><b>4</b><span>partner facilities</span></div>
+ <div class="num"><b>$0</b><span>cost to facilities</span></div>
+</div></section>'''
+def phero(kicker,h1,lede,photo=None,alt=""):
+    ph=f'<figure class="phero-photo"><img src="{A}{photo}" alt="{alt}"></figure>' if photo else ""
+    inner=f'<div><span class="kicker"><span class="dot"></span>{kicker}</span><h1 class="display h-xl">{h1}</h1><p class="lede">{lede}</p></div>'
+    return f'<section class="phero wrap">{"<div class=phero-grid>"+inner+ph+"</div>" if photo else inner}</section>'
+
+home=f'''<section class="hero wrap">
+ <div class="hero-top"><div><span class="kicker"><span class="dot"></span>Now collecting in Southwest Michigan</span>
+ <h1 class="display h-xl">Every ball gets a <span class="hl">sec<img class="ballo" src="{A}ball.svg" alt="o">nd serve.</span></h1></div>
+ <div class="hero-side"><p class="lede"><b>Free pickup</b> of used tennis balls from courts and clubs. We ship them to be recycled into playgrounds and new courts.</p>
+ <div class="acts"><a class="btn btn-dark" href="partner.html">Partner your facility {ARW}</a><a class="btn btn-line" href="donate.html">Donate</a></div></div></div>
+ <div class="strip-wrap"><div class="sticker" aria-hidden="true"><b>1,000</b><span>balls sent<br>to recycle</span></div>
+ <div class="strip">
+  <figure class="ph"><img src="{A}hero-1400.jpg" alt="Aayush and Ryan with two boxes of collected tennis balls" style="object-position:center 62%"><span class="tag">Founders Aayush &amp; Ryan</span></figure>
+  <figure class="ph"><img src="{A}bin-court.jpg" alt="A Second Serve bin next to the net on an indoor court"><span class="tag">Bins on the court</span></figure>
+  <figure class="ph"><img src="{A}boxes.jpg" alt="Boxes packed with used tennis balls" style="object-position:center 40%"><span class="tag">250 balls a box</span></figure>
+ </div></div>
+</section>
+{NUMS}
+<section class="sec wrap problem" aria-labelledby="pb">
+ <span class="kicker"><span class="dot"></span>Why it matters</span>
+ <p class="giant" aria-hidden="true">400<small> years</small></p>
+ <div class="problem-row"><h2 id="pb" class="big" style="font:700 clamp(1.3rem,2.2vw,1.9rem)/1.25 var(--body)">That’s how long a tennis ball can sit in a landfill. Throwing one away takes two seconds. We make recycling it just as easy.</h2>
+ <p class="src">Source: RecycleBalls and USTA sustainability estimates.</p></div>
+</section>
+<section class="sec wrap" id="how" aria-labelledby="how-t" style="padding-top:0">
+ <div class="sec-head"><h2 id="how-t" class="display h-md">How it works</h2><a class="link" href="our-work.html">See our work {ARW}</a></div>
+ <ol class="steps">
+  <li class="step"><img src="{A}bin-front.jpg" alt="" loading="lazy" style="object-position:center 70%"><div class="step-body"><span class="step-n">1</span><h3>Collect</h3><p>Players drop dead balls in our bins, or we pick them up from the club. Free.</p></div></li>
+  <li class="step"><img src="{A}packing.jpg" alt="" loading="lazy"><div class="step-body"><span class="step-n">2</span><h3>Ship</h3><p>We count them, pack 250 to a box and ship to RecycleBalls.</p></div></li>
+  <li class="step"><img src="{A}boxes.jpg" alt="" loading="lazy"><div class="step-body"><span class="step-n">3</span><h3>Recycle</h3><p>The rubber becomes playgrounds, horse arena footing and new courts.</p></div></li>
+ </ol>
+</section>
+<section class="sec wrap" aria-labelledby="roles-t" style="padding-top:0">
+ <div class="sec-head"><h2 id="roles-t" class="display h-md">Pick your role</h2></div>
+ <div class="roles">
+  <a class="role r-court" href="partner.html"><div><h3>Facility</h3><p>Free bin and pickup. We handle shipping.</p></div><span class="go">Partner with us {ARW}</span></a>
+  <a class="role r-ball" href="#where"><div><h3>Player</h3><p>Drop dead balls in a bin, not the trash.</p></div><span class="go">Find a bin {ARW}</span></a>
+  <a class="role r-paper" href="sponsors.html"><div><h3>Business</h3><p>Cover boxes and labels. Get your name on the site.</p></div><span class="go">Become a sponsor {ARW}</span></a>
+ </div>
+</section>
+<section class="wrap" id="where" aria-labelledby="where-t">
+ <div class="where-grid">
+  <div class="panel on-dark"><span class="kicker"><span class="dot"></span>Bins live at</span><h2 id="where-t" class="display h-md" style="margin-top:12px">Where we collect</h2>
+  <ol class="places">
+   <li><span class="n">01</span><strong>Maple YMCA</strong><span class="city">Kalamazoo</span></li>
+   <li><span class="n">02</span><strong>Portage YMCA</strong><span class="city">Portage</span></li>
+   <li><span class="n">03</span><strong>Portage Central HS</strong><span class="city">Portage</span></li>
+   <li><span class="n">04</span><strong>Kalamazoo Country Club</strong><span class="city">Kalamazoo</span></li>
+  </ol></div>
+  <figure class="where-photo"><img src="{A}bin-court.jpg" alt="A Second Serve bin next to the net on an indoor court" loading="lazy"></figure>
+ </div>
+</section>
+<section class="sec wrap" aria-labelledby="f-t">
+ <div class="split">
+  <div><span class="kicker"><span class="dot"></span>Founded August 2026</span><h2 id="f-t" class="display h-lg" style="margin-top:14px">Two players from Portage</h2><p class="lede" style="margin:20px 0 24px">Portage Central students making the sport they love more sustainable.</p><a class="link" href="founders.html">Meet the founders {ARW}</a></div>
+  <div class="founders">
+   <figure class="fcard"><img src="{A}aayush-800.jpg" alt="Aayush Paul" loading="lazy"><figcaption><strong>Aayush Paul</strong><span class="chip">Media &amp; shipping</span></figcaption></figure>
+   <figure class="fcard"><img src="{A}ryan-800.jpg" alt="Ryan Fan" loading="lazy"><figcaption><strong>Ryan Fan</strong><span class="chip">Finance &amp; ops</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+<section class="sec wrap" aria-labelledby="q-t" style="padding-top:0">
+ <div class="split" style="align-items:start">
+  <h2 id="q-t" class="display h-lg">Questions</h2>
+  <div class="faq">
+   <details open><summary>Does it cost my facility anything?<span class="pm" aria-hidden="true">+</span></summary><p>No. Pickup and shipping are free. Donations and sponsors pay for boxes and labels.</p></details>
+   <details><summary>What happens to the balls?<span class="pm" aria-hidden="true">+</span></summary><p>RecycleBalls removes the felt and grinds the rubber into playground surfaces, horse arena footing and new courts.</p></details>
+   <details><summary>Where do you collect?<span class="pm" aria-hidden="true">+</span></summary><p>Southwest Michigan for now, expanding across the state. If you’re in Michigan, reach out.</p></details>
+  </div>
+ </div>
+</section>
+{CTA}'''
+
+about=phero("About us",'Less trash.<br>More <span class="hl">tennis.</span>',"A student-run project making the sport we love more sustainable.","hero-1400.jpg","Aayush and Ryan with two boxes of collected tennis balls")+f'''
+{NUMS}
+<section class="sec wrap"><div class="split">
+ <div><span class="kicker"><span class="dot"></span>Our mission</span><h2 class="display h-md" style="margin-top:14px">We saw the piles. So we started picking them up.</h2></div>
+ <div style="display:grid;gap:16px"><p class="lede">At local parks we kept seeing hundreds of dead balls outside the fences or in the trash. A ball can take 400+ years to break down.</p><p class="lede">So we collect them for free and ship them to RecycleBalls. Southwest Michigan first, then the whole state.</p><a class="link" href="index.html#how">See how it works {ARW}</a></div>
+</div></section>
+<section class="sec wrap" style="padding-top:0"><div class="sec-head"><h2 class="display h-md">Follow along</h2></div>
+ <div class="socials"><a class="social" href="https://www.instagram.com/the_secondserve/"><div><small>Instagram</small><strong>@the_secondserve</strong></div>{ARW}</a><a class="social" href="https://www.tiktok.com/@the_secondserve"><div><small>TikTok</small><strong>@the_secondserve</strong></div>{ARW}</a></div>
+</section>
+{CTA}'''
+
+ourwork=phero("Our work",'Every ball,<br><span class="hl">by hand.</span>',"Photos from our pickups and shipments, plus proof of everything we’ve sent to RecycleBalls.")+f'''
+{NUMS}
+<section class="sec wrap"><div class="gallery">
+ <figure class="ph"><img src="{A}hero-1400.jpg" alt="The founders with boxes of collected balls" loading="lazy"></figure>
+ <figure class="ph"><img src="{A}Balls1.jpg" alt="Boxes full of tennis balls seen from above" loading="lazy"></figure>
+ <figure class="ph"><img src="{A}Balls2.jpg" alt="Boxes of tennis balls being sorted" loading="lazy"></figure>
+ <figure class="ph"><img src="{A}packing.jpg" alt="Taping up a box marked 250 balls" loading="lazy"></figure>
+ <figure class="ph"><img src="{A}boxes.jpg" alt="Five open boxes packed with used tennis balls" loading="lazy"></figure>
+</div></section>
+<section class="sec wrap" style="padding-top:0"><div class="split">
+ <div><span class="kicker"><span class="dot"></span>On the court</span><h2 class="display h-lg" style="margin-top:14px">Our bins sit right by the net.</h2><p class="lede" style="margin-top:20px">Done with a ball? Drop it in. It gets recycled instead of trashed.</p></div>
+ <div class="founders"><figure class="fcard"><img src="{A}bin-court.jpg" alt="A Second Serve bin next to the net" loading="lazy"></figure><figure class="fcard"><img src="{A}bin-front.jpg" alt="Front of a Second Serve bin" loading="lazy"></figure></div>
+</div></section>
+<section class="sec wrap" style="padding-top:0"><div class="sec-head"><h2 class="display h-md">Proof of recycling</h2><a class="btn btn-dark" href="proof.html">Labels and receipts {ARW}</a></div>
+ <dl class="facts" style="margin:0">
+  <div class="fact"><dt>Balls shipped</dt><dd>1,000</dd></div>
+  <div class="fact"><dt>Boxes</dt><dd>4 × 250 balls</dd></div>
+  <div class="fact"><dt>Carrier</dt><dd>UPS Ground</dd></div>
+  <div class="fact"><dt>Recycler</dt><dd>RecycleBalls</dd></div>
+  <div class="fact"><dt>Facilities</dt><dd>4 partners</dd></div>
+  <div class="fact"><dt>Raised</dt><dd>$380</dd></div>
+ </dl>
+</section>
+{CTA}'''
+
+founders=phero("The founders",'Two players.<br>One <span class="hl">mission.</span>',"Portage Central High School students who started The Second Serve in August 2026.")+f'''
+<section class="wrap" style="padding-bottom:var(--sec)"><div class="founders">
+ <figure class="fcard"><img src="{A}aayush-800.jpg" alt="Aayush Paul"><figcaption><div><strong>Aayush Paul</strong><p style="color:var(--muted);font-size:.95rem;margin-top:6px">Runs media and outreach. Collects, counts and ships the balls.</p></div><span class="chip">Co-founder</span></figcaption></figure>
+ <figure class="fcard"><img src="{A}ryan-800.jpg" alt="Ryan Fan"><figcaption><div><strong>Ryan Fan</strong><p style="color:var(--muted);font-size:.95rem;margin-top:6px">Runs finance and operations so pickup and shipping stay efficient.</p></div><span class="chip">Co-founder</span></figcaption></figure>
+</div></section>
+{CTA}'''
+
+sponsors=phero("Sponsors",'Put your name<br>on <span class="hl">every box.</span>',"Sponsors cover packing and shipping, so facilities never pay a thing.")+f'''
+<section class="sec wrap" style="padding-top:0"><div class="split" style="align-items:start">
+ <div><h2 class="display h-md">What you pay for</h2>
+  <ul class="pays"><li><img src="{A}ball.svg" alt="">Shipping labels to RecycleBalls</li><li><img src="{A}ball.svg" alt="">Heavy-duty boxes and packing</li><li><img src="{A}ball.svg" alt="">Bins for new facilities</li></ul></div>
+ <div class="empty"><span class="kicker"><span class="dot"></span>Spot open</span><h3 class="display h-md">Be our first sponsor</h3><p class="lede">Your business’s name goes right here, seen by every facility, player and donor.</p>
+  <div class="acts"><a class="btn btn-dark" href="mailto:thesecondservemichigan@gmail.com?subject=Sponsoring%20The%20Second%20Serve">Email us {ARW}</a><a class="btn btn-line" href="sms:+12693654194">Text (269) 365-4194</a></div></div>
+</div></section>
+{CTA}'''
+
+donate=phero("Donate",'Keep pickup<br><span class="hl">free.</span>',"Every dollar goes to labels, boxes and packing supplies.")+f'''
+<section class="sec wrap" style="padding-top:0"><div class="split">
+ <div class="raised"><span class="kicker">Raised so far</span><b>$380</b><div class="bar" aria-hidden="true"><i></i></div><p style="font-weight:700">$353 reaches the project after HCB’s 7% fee.</p>
+  <div class="acts" style="margin-top:24px"><a class="btn btn-dark" href="https://hcb.hackclub.com/donations/start/the-second-serve">Donate on HCB {ARW}</a></div>
+  <p style="font-size:.9rem;margin-top:14px">You’ll finish on HCB, our fiscal sponsor.</p></div>
+ <figure class="fcard" style="aspect-ratio:4/5"><img src="{A}packing.jpg" alt="Taping up a box of 250 balls for shipping"></figure>
+</div></section>'''
+
+partner=phero("Partner with us",'Your balls.<br><span class="hl">Our job.</span>',"Any tennis facility in Michigan can get free pickup or a collection bin. You give us the used balls. We do the rest.")+f'''
+<section class="wrap" style="padding-bottom:var(--sec)"><div class="contacts">
+ <a class="contact r-court" href="sms:+12693654194"><small>Text or call</small><strong>(269) 365-4194</strong></a>
+ <a class="contact r-ball" href="mailto:thesecondservemichigan@gmail.com?subject=Partnering"><small>Email</small><strong>thesecondservemichigan @gmail.com</strong></a>
+ <div class="contact r-paper"><small>Where</small><strong>SW Michigan, going statewide</strong></div>
+</div></section>
+<section class="wrap" style="padding-bottom:var(--sec)"><div class="panel on-dark"><h2 class="display h-md">How partnering works</h2>
+ <ol class="mini-steps"><li><span class="step-n">1</span><h3>Reach out</h3><p>Tell us your facility and roughly how many balls you use.</p></li><li><span class="step-n">2</span><h3>We set up</h3><p>A pickup schedule or a bin on your court. Free.</p></li><li><span class="step-n">3</span><h3>We ship</h3><p>We collect, pack and send them to RecycleBalls.</p></li></ol>
+</div></section>'''
+
+L=[("1Z301Y359040357606",1),("1Z301Y359040376069",2),("1Z301Y359042919835",3),("1Z301Y359040049396",4)]
+labels="".join(f'<li><a class="main" href="{A}proof/label-{t}.pdf">{ARW}Shipping label {n}</a><a class="sub" href="https://www.ups.com/track?tracknum={t}">Track on UPS</a></li>' for t,n in L)
+R=[("2026-11-17","Nov 17, 2026"),("2026-11-23","Nov 23, 2026"),("2026-11-24","Nov 24, 2026")]
+recs="".join(f'<li><a class="main" href="{A}proof/receipt-{d}.png">{ARW}Receipt {i+1}</a><span class="tagline">{t}</span></li>' for i,(d,t) in enumerate(R))
+proof=phero("Proof",'Labels and<br><span class="hl">receipts.</span>',"Every box we send to RecycleBalls, with its UPS label and receipt.")+f'''
+<section class="wrap" style="padding-bottom:var(--sec)"><div class="docs">
+ <div class="doc-col"><h2 class="display h-sm">Shipping labels</h2><ul class="doc-list">{labels}</ul></div>
+ <div class="doc-col"><h2 class="display h-sm">Receipts</h2><ul class="doc-list">{recs}</ul><p class="src" style="margin-top:16px">RecycleBalls confirmed 750 balls received as of Nov 24, 2026. The latest box’s receipt is on its way.</p></div>
+</div><p style="margin-top:24px"><a class="link" href="our-work.html">Back to Our work {ARW}</a></p></section>'''
+
+for f,t,b,c in [("index.html","Home",home,None),("about.html","About",about,"about.html"),("our-work.html","Our work",ourwork,"our-work.html"),("founders.html","Founders",founders,"founders.html"),("sponsors.html","Sponsors",sponsors,"sponsors.html"),("donate.html","Donate",donate,None),("partner.html","Partner",partner,None),("proof.html","Labels and receipts",proof,"our-work.html")]:
+    open(os.path.join(D,f),"w").write(page(f,t,b,c))
+print("built")
