@@ -90,7 +90,7 @@ h1,h2,h3{margin:0;color:var(--court)}
 
 /* numbers band */
 .numbers{background:var(--ball);color:var(--court);padding-block:clamp(40px,5vw,64px)}
-.num-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.num-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .num{border-left:2px solid var(--court);padding-left:18px}
 .num b{display:block;font:800 clamp(3rem,6.4vw,6rem)/.9 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .num span{display:block;margin-top:10px;font-weight:700;font-size:.95rem}

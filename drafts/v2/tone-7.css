@@ -15,7 +15,7 @@
 #how{box-shadow:none;clip-path:none;background:transparent}
 /* stats first, in the hero */
 .sticker{display:none}
-.hero-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.hero-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
 .hero-stats div{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
 .hero-stats div:first-child{background:var(--court)}.hero-stats div:first-child dt{color:rgba(255,255,255,.75)}.hero-stats div:first-child dd{color:#fff}
 .hero-stats dt{font-size:.8rem;color:var(--muted);font-weight:600}
@@ -40,6 +40,6 @@
 .pstep h3{font-size:clamp(2.2rem,3.6vw,3.2rem);margin:6px 0 12px}
 .pstep p{font-size:1.1rem;color:var(--muted);max-width:26em}
 .pstep-photo{display:none}
-@media (max-width:860px){.hero-stats{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:1fr}.how-media{display:none}.pstep{min-height:0;padding:28px 0;opacity:1}.pstep-photo{display:block;margin-top:16px;border-radius:16px;aspect-ratio:4/3;object-fit:cover}.pstep::before{top:40px;margin-top:0}}
+@media (max-width:860px){.hero-stats{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}.how-media{display:none}.pstep{min-height:0;padding:28px 0;opacity:1}.pstep-photo{display:block;margin-top:16px;border-radius:16px;aspect-ratio:4/3;object-fit:cover}.pstep::before{top:40px;margin-top:0}}
 @media (prefers-reduced-motion:reduce){.how-frame img,.fill,.pstep{transition:none}}
 .imp-grid .kpi:not(.big){grid-column:span 2}

@@ -37,11 +37,11 @@ def page(fname,title,body,cur=None):
  </ol></div>
 </div>'''
         body=_re.sub(r'<ol class="steps">.*?</ol>',lambda m:prog,body,flags=_re.S)
-        stats='''<dl class="hero-stats"><div><dt>Balls collected</dt><dd>1,150</dd></div><div><dt>Shipped to recycle</dt><dd>1,000</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Cost to facilities</dt><dd>$0</dd></div></dl>'''
+        stats='''<dl class="hero-stats"><div><dt>Balls recycled</dt><dd>1,150</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Cost to facilities</dt><dd>$0</dd></div></dl>'''
         body=body.replace('<div class="strip-wrap">',stats+'<div class="strip-wrap">',1)
     if THEME.startswith("m"):
         CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6","m7") else "")+(f'<link rel="stylesheet" href="{CSS}tone-5.css">' if THEME=="m7" else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
-        body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second').replace('balls sent<br>to recycle','balls sent to recycle')
+        body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second').replace('balls<br>recycled','balls recycled')
     else:
         CSSLINKS=f'<link rel="stylesheet" href="{CSS}v2.css">'+("" if THEME=="a" else f'<link rel="stylesheet" href="{CSS}theme-{THEME}.css">')
     nav="".join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for h,t in NAV)
@@ -77,8 +77,7 @@ CTA=f'''<section class="cta on-dark"><div class="wrap cta-in">
  <div class="acts"><a class="btn btn-ball" href="partner.html">Partner with us {ARW}</a><a class="btn btn-line" href="sms:+12693654194">Text (269) 365-4194</a></div>
 </div></section>'''
 NUMS='''<section class="numbers" aria-label="Our numbers so far"><div class="wrap num-row">
- <div class="num"><b>1,150</b><span>balls collected</span></div>
- <div class="num"><b>1,000</b><span>balls shipped to recycle</span></div>
+ <div class="num"><b>1,150</b><span>balls recycled</span></div>
  <div class="num"><b>4</b><span>partner facilities</span></div>
  <div class="num"><b>$0</b><span>cost to facilities</span></div>
 </div></section>'''
@@ -86,7 +85,7 @@ if THEME in ("d","m2","m7"):
     NUMS=f'''<section class="impact" aria-labelledby="imp-t"><div class="wrap">
  <div class="imp-head"><div><span class="kicker"><span class="dot"></span>Impact report · updated Dec 2026</span><h2 id="imp-t" class="display h-md" style="margin-top:12px">What we’ve kept out of landfills</h2></div><a class="link" href="proof.html">See labels and receipts {ARW}</a></div>
  <div class="imp-grid">
-  <div class="kpi big"><span class="k-l">Balls collected</span><b>1,150</b><span class="k-s">since August 2026</span><div class="kbar"><i style="width:87%"></i></div><span class="k-s">1,000 shipped to RecycleBalls (87%)</span></div>
+  <div class="kpi big"><span class="k-l">Balls recycled</span><b>1,150</b><span class="k-s">since August 2026</span></div>
   <div class="kpi"><span class="k-l">Partner sites</span><b>4</b><span class="k-s">YMCAs, a school and a club</span></div>
   <div class="kpi"><span class="k-l">Cost to facilities</span><b>$0</b><span class="k-s">Donations and sponsors cover it</span></div>
   <div class="kpi map"><span class="k-l">Where the bins are</span>
@@ -115,7 +114,7 @@ home=f'''<section class="hero wrap">
  <h1 class="display h-xl">Every ball gets a <span class="hl">sec<img class="ballo" src="{A}ball.svg" alt="o">nd serve.</span></h1></div>
  <div class="hero-side"><p class="lede"><b>Free pickup</b> of used tennis balls from courts and clubs. We ship them to be recycled into playgrounds and new courts.</p>
  <div class="acts"><a class="btn btn-dark" href="partner.html">Partner your facility {ARW}</a><a class="btn btn-line" href="donate.html">Donate</a></div></div></div>
- <div class="strip-wrap"><div class="sticker" aria-hidden="true"><b>1,000</b><span>balls sent<br>to recycle</span></div>
+ <div class="strip-wrap"><div class="sticker" aria-hidden="true"><b>1,150</b><span>balls<br>recycled</span></div>
  <div class="strip">
   <figure class="ph"><img src="{A}hero-1400.jpg" alt="Aayush and Ryan with two boxes of collected tennis balls" style="object-position:center 62%"><span class="tag">Founders Aayush &amp; Ryan</span></figure>
   <figure class="ph"><img src="{A}bin-court.jpg" alt="A Second Serve bin next to the net on an indoor court"><span class="tag">Bins on the court</span></figure>
@@ -204,7 +203,7 @@ ourwork=phero("Our work",'Every ball, <span class="hl">by hand.</span>',"Photos 
 </div></section>
 <section class="sec wrap" style="padding-top:0"><div class="sec-head"><h2 class="display h-md">Proof of recycling</h2><a class="btn btn-dark" href="proof.html">Labels and receipts {ARW}</a></div>
  <dl class="facts" style="margin:0">
-  <div class="fact"><dt>Balls shipped</dt><dd>1,000</dd></div>
+  <div class="fact"><dt>Balls recycled</dt><dd>1,150</dd></div>
   <div class="fact"><dt>Facilities</dt><dd>4 partners</dd></div>
   <div class="fact"><dt>Raised</dt><dd>$380</dd></div>
  </dl>
