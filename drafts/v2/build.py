@@ -87,8 +87,6 @@ if THEME in ("d","m2","m7"):
  <div class="imp-head"><div><span class="kicker"><span class="dot"></span>Impact report · updated Dec 2026</span><h2 id="imp-t" class="display h-md" style="margin-top:12px">What we’ve kept out of landfills</h2></div><a class="link" href="proof.html">See labels and receipts {ARW}</a></div>
  <div class="imp-grid">
   <div class="kpi big"><span class="k-l">Balls collected</span><b>1,150</b><span class="k-s">since August 2026</span><div class="kbar"><i style="width:87%"></i></div><span class="k-s">1,000 shipped to RecycleBalls (87%)</span></div>
-  <div class="kpi"><span class="k-l">Weight shipped</span><b>104 lb</b><span class="k-s">4 boxes × 26 lb</span></div>
-  <div class="kpi"><span class="k-l">Boxes shipped</span><b>4</b><span class="k-s">250 balls each, UPS Ground</span></div>
   <div class="kpi"><span class="k-l">Partner sites</span><b>4</b><span class="k-s">YMCAs, a school and a club</span></div>
   <div class="kpi"><span class="k-l">Cost to facilities</span><b>$0</b><span class="k-s">Donations and sponsors cover it</span></div>
   <div class="kpi map"><span class="k-l">Where the bins are</span>
@@ -207,9 +205,6 @@ ourwork=phero("Our work",'Every ball, <span class="hl">by hand.</span>',"Photos 
 <section class="sec wrap" style="padding-top:0"><div class="sec-head"><h2 class="display h-md">Proof of recycling</h2><a class="btn btn-dark" href="proof.html">Labels and receipts {ARW}</a></div>
  <dl class="facts" style="margin:0">
   <div class="fact"><dt>Balls shipped</dt><dd>1,000</dd></div>
-  <div class="fact"><dt>Boxes</dt><dd>4 × 250 balls</dd></div>
-  <div class="fact"><dt>Carrier</dt><dd>UPS Ground</dd></div>
-  <div class="fact"><dt>Recycler</dt><dd>RecycleBalls</dd></div>
   <div class="fact"><dt>Facilities</dt><dd>4 partners</dd></div>
   <div class="fact"><dt>Raised</dt><dd>$380</dd></div>
  </dl>

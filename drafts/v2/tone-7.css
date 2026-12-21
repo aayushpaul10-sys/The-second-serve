@@ -9,7 +9,7 @@
 .kpi.big .k-l,.kpi.big .k-s{color:rgba(255,255,255,.75)}
 .kpi.big .kbar{background:rgba(255,255,255,.18)}.kpi.big .kbar i{background:var(--ball)}
 .k-l{font-weight:600;color:var(--head)}
-.kpi:nth-child(5){background:var(--ball)}.kpi:nth-child(5) .k-l,.kpi:nth-child(5) .k-s{color:#2c3d17}
+.kpi:nth-child(3){background:var(--ball)}.kpi:nth-child(3) .k-l,.kpi:nth-child(3) .k-s{color:#2c3d17}
 .numbers{display:none}
 .sticker{display:flex;gap:8px;align-items:baseline}
 #how{box-shadow:none;clip-path:none;background:transparent}
@@ -42,3 +42,4 @@
 .pstep-photo{display:none}
 @media (max-width:860px){.hero-stats{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:1fr}.how-media{display:none}.pstep{min-height:0;padding:28px 0;opacity:1}.pstep-photo{display:block;margin-top:16px;border-radius:16px;aspect-ratio:4/3;object-fit:cover}.pstep::before{top:40px;margin-top:0}}
 @media (prefers-reduced-motion:reduce){.how-frame img,.fill,.pstep{transition:none}}
+.imp-grid .kpi:not(.big){grid-column:span 2}
