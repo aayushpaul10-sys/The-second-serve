@@ -1,0 +1,9 @@
+/* Tone 1: friendly community. Warm off-white, softer corners, pill buttons, photo-forward. */
+:root{--bg:#FBFAF6;--surface:#F2F0E8;--card:#FFFFFF;--line:#E7E3D8;--r:20px;--r-btn:999px;--hl:var(--court)}
+.strip{height:clamp(300px,36vw,480px)}
+.kicker{background:var(--card);border:1px solid var(--line);padding:6px 12px 6px 10px;border-radius:999px;color:var(--text)}
+.step{border:0;box-shadow:var(--shadow)}
+.role{border:0;box-shadow:var(--shadow)}
+.r-paper{background:var(--ball)}.r-paper h3,.r-paper .go{color:var(--court)}.r-paper p{color:#33461f}
+.fcard{border:0;box-shadow:var(--shadow)}
+.panel{border:0;box-shadow:var(--shadow)}

@@ -1,0 +1,8 @@
+/* Tone 2: impact org. Crisp white, report-style numbers, tighter corners. */
+:root{--bg:#FFFFFF;--surface:#F4F6F1;--line:#E2E6DE;--r:12px;--r-btn:8px}
+.numbers{display:none}
+.kicker .dot{background:#3BA55C;box-shadow:0 0 0 3px rgba(59,165,92,.2)}
+.kpi.big{background:var(--court);border-color:var(--court)}
+.kpi.big b{color:#fff}.kpi.big .k-l,.kpi.big .k-s{color:rgba(255,255,255,.72)}
+.kpi.big .kbar{background:rgba(255,255,255,.18)}.kpi.big .kbar i{background:var(--ball)}
+.sticker{display:none}

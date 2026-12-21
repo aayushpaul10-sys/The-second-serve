@@ -7,19 +7,27 @@ FONTS={"a":"family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&fa
 "c":"family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700",
 "d":"family=Manrope:wght@400..800",
 "e":"family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700",
+"m1":"family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..700",
+"m2":"family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..700",
+"m3":"family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..700",
 "f":"family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=DM+Sans:opsz,wght@9..40,400..700"}
 CSS=os.environ.get("CSSDIR","")
 ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'
 BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
 NAV=[("about.html","About"),("index.html#how","How it works"),("our-work.html","Our work"),("founders.html","Founders"),("sponsors.html","Sponsors")]
 def page(fname,title,body,cur=None):
+    if THEME.startswith("m"):
+        CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css"><link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
+        body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second')
+    else:
+        CSSLINKS=f'<link rel="stylesheet" href="{CSS}v2.css">'+("" if THEME=="a" else f'<link rel="stylesheet" href="{CSS}theme-{THEME}.css">')
     nav="".join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for h,t in NAV)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} | The Second Serve (draft v2)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[THEME]}&display=swap">
-<link rel="stylesheet" href="{CSS}v2.css">{"" if THEME=="a" else f'<link rel="stylesheet" href="{CSS}theme-{THEME}.css">'}</head><body>
+{CSSLINKS}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="hdr-band"><header class="wrap hdr">
  <a class="brand" href="index.html" aria-label="The Second Serve home">{BRAND}</a>
@@ -51,7 +59,7 @@ NUMS='''<section class="numbers" aria-label="Our numbers so far"><div class="wra
  <div class="num"><b>4</b><span>partner facilities</span></div>
  <div class="num"><b>$0</b><span>cost to facilities</span></div>
 </div></section>'''
-if THEME=="d":
+if THEME in ("d","m2"):
     NUMS=f'''<section class="impact" aria-labelledby="imp-t"><div class="wrap">
  <div class="imp-head"><div><span class="kicker"><span class="dot"></span>Impact report · updated Dec 2026</span><h2 id="imp-t" class="display h-md" style="margin-top:12px">What we’ve kept out of landfills</h2></div><a class="link" href="proof.html">See labels and receipts {ARW}</a></div>
  <div class="imp-grid">

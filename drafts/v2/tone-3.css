@@ -1,0 +1,17 @@
+/* Tone 3: sports brand. Dark court surfaces, high contrast, bigger photos, sharp corners. */
+:root{--bg:#0F1F17;--surface:#162A20;--card:#182D22;--ink:#F4F1E8;--text:#E6E9E2;--muted:#9FAEA5;--line:#26392E;--head:#FFFFFF;--primary:var(--ball);--on-primary:var(--court);--r:8px;--r-btn:6px;--hl:var(--ball);--shadow:none}
+:focus-visible{outline-color:var(--ball)}
+.h-xl{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:700}
+.kicker{color:var(--ball);text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:600}
+.btn-dark:hover{filter:brightness(1.06)}
+.btn-line{background:transparent;border-color:#3A5245;color:#fff}
+.strip{height:clamp(320px,40vw,560px);gap:8px}
+.tag{background:rgba(15,31,23,.8);color:#fff}
+.sticker{background:var(--ball);color:var(--court)}.sticker span{color:var(--court)}
+.num b{color:var(--ball)}
+.giant{color:var(--ball)}
+.step-n{background:var(--ball);color:var(--court)}
+.r-court{background:var(--ball);border-color:var(--ball)}.r-court h3,.r-court .go{color:var(--court)}.r-court p{color:#2c3d17}
+.cta-in{background:var(--ball)}.cta h2,.cta h2 em{color:var(--court)}
+.cta .btn-ball{background:var(--court);color:#fff}.cta .btn-line{color:var(--court);border-color:rgba(30,56,43,.35)}
+.menu{background:transparent}
