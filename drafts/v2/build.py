@@ -20,6 +20,25 @@ ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"
 BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
 NAV=[("about.html","About"),("index.html#how","How it works"),("our-work.html","Our work"),("founders.html","Founders"),("sponsors.html","Sponsors")]
 def page(fname,title,body,cur=None):
+    SCRIPT='<script src="../prog.js"></script>' if THEME=="m7" else ""
+    if THEME=="m7" and '<ol class="steps">' in body:
+        import re as _re
+        prog=f'''<div class="how-grid">
+ <div class="how-media" aria-hidden="true"><div class="how-frame">
+  <img src="{A}bin-front.jpg" alt="" class="is-active" data-step-img="0" style="object-position:center 70%">
+  <img src="{A}packing.jpg" alt="" data-step-img="1">
+  <img src="{A}boxes.jpg" alt="" data-step-img="2">
+ </div></div>
+ <div class="steps-wrap"><span class="rail" aria-hidden="true"><span class="fill" data-fill></span></span>
+ <ol class="psteps">
+  <li class="pstep is-active" data-step="0"><span class="pnum">Step 1</span><h3>Collect</h3><p>Players drop dead balls in our bins, or we pick them up from the club for free.</p><img class="pstep-photo" src="{A}bin-front.jpg" alt="A Second Serve bin on the court"></li>
+  <li class="pstep" data-step="1"><span class="pnum">Step 2</span><h3>Pack &amp; ship</h3><p>We count every ball, pack 250 to a box and ship it to RecycleBalls by UPS.</p><img class="pstep-photo" src="{A}packing.jpg" alt="Packing a box of 250 balls"></li>
+  <li class="pstep" data-step="2"><span class="pnum">Step 3</span><h3>Recycle</h3><p>The felt comes off and the rubber is ground into playgrounds, horse arena footing and new courts.</p><img class="pstep-photo" src="{A}boxes.jpg" alt="Boxes of collected balls"></li>
+ </ol></div>
+</div>'''
+        body=_re.sub(r'<ol class="steps">.*?</ol>',lambda m:prog,body,flags=_re.S)
+        stats='''<dl class="hero-stats"><div><dt>Balls collected</dt><dd>1,150</dd></div><div><dt>Shipped to recycle</dt><dd>1,000</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Cost to facilities</dt><dd>$0</dd></div></dl>'''
+        body=body.replace('<div class="strip-wrap">',stats+'<div class="strip-wrap">',1)
     if THEME.startswith("m"):
         CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6","m7") else "")+(f'<link rel="stylesheet" href="{CSS}tone-5.css">' if THEME=="m7" else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
         body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second').replace('balls sent<br>to recycle','balls sent to recycle')
@@ -51,7 +70,7 @@ def page(fname,title,body,cur=None):
  <div class="foot-word" aria-hidden="true">Second Serve</div>
  <div class="foot-bottom"><span>Founded August 2026 in Portage, Michigan.</span><span>Every ball gets a second serve.</span></div>
 </div></footer>
-</body></html>'''
+{SCRIPT}</body></html>'''
 
 CTA=f'''<section class="cta on-dark"><div class="wrap cta-in">
  <h2 class="display h-lg">Run a tennis <em>facility?</em></h2>
