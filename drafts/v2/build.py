@@ -4,7 +4,9 @@ D=os.path.dirname(os.path.abspath(__file__)); A=os.environ.get("ASSETS","../../a
 THEME=os.environ.get("THEME","a"); OUT=os.environ.get("OUT",D); HOME=os.environ.get("HOME_NAME","index.html")
 FONTS={"a":"family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Plus+Jakarta+Sans:wght@400..800",
 "b":"family=Big+Shoulders+Display:wght@700..900&family=Inter:wght@400..800",
-"c":"family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700"}
+"c":"family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700",
+"d":"family=IBM+Plex+Sans:wght@400..700&family=IBM+Plex+Mono:wght@500;600",
+"e":"family=Big+Shoulders+Display:wght@700..900&family=Inter:wght@400..800"}
 CSS=os.environ.get("CSSDIR","")
 ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'
 BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
@@ -47,6 +49,31 @@ NUMS='''<section class="numbers" aria-label="Our numbers so far"><div class="wra
  <div class="num"><b>1,000</b><span>balls shipped to recycle</span></div>
  <div class="num"><b>4</b><span>partner facilities</span></div>
  <div class="num"><b>$0</b><span>cost to facilities</span></div>
+</div></section>'''
+if THEME=="d":
+    NUMS=f'''<section class="impact" aria-labelledby="imp-t"><div class="wrap">
+ <div class="imp-head"><div><span class="kicker"><span class="dot"></span>Impact report · updated Dec 2026</span><h2 id="imp-t" class="display h-md" style="margin-top:12px">What we’ve kept out of landfills</h2></div><a class="link" href="proof.html">See labels and receipts {ARW}</a></div>
+ <div class="imp-grid">
+  <div class="kpi big"><span class="k-l">Balls collected</span><b>1,150</b><span class="k-s">since August 2026</span><div class="kbar"><i style="width:87%"></i></div><span class="k-s">1,000 shipped to RecycleBalls (87%)</span></div>
+  <div class="kpi"><span class="k-l">Weight shipped</span><b>104 lb</b><span class="k-s">4 boxes × 26 lb</span></div>
+  <div class="kpi"><span class="k-l">Boxes shipped</span><b>4</b><span class="k-s">250 balls each, UPS Ground</span></div>
+  <div class="kpi"><span class="k-l">Partner sites</span><b>4</b><span class="k-s">YMCAs, a school and a club</span></div>
+  <div class="kpi"><span class="k-l">Cost to facilities</span><b>$0</b><span class="k-s">Donations and sponsors cover it</span></div>
+  <div class="kpi map"><span class="k-l">Where the bins are</span>
+   <svg viewBox="0 0 320 220" role="img" aria-label="Sketch map: two sites in Kalamazoo, two in Portage">
+    <rect x="0" y="0" width="320" height="220" rx="10" fill="#EEF3E2"/>
+    <path d="M20 70 C90 40 200 60 300 40" stroke="#cfd9bf" stroke-width="10" fill="none"/>
+    <path d="M150 0 L165 220" stroke="#dfe6d2" stroke-width="6"/>
+    <ellipse cx="120" cy="68" rx="96" ry="44" fill="#DCE8C6"/><text x="40" y="30" font-size="12" font-weight="700" fill="#1E382B">KALAMAZOO</text>
+    <ellipse cx="190" cy="165" rx="92" ry="42" fill="#DCE8C6"/><text x="236" y="212" font-size="12" font-weight="700" fill="#1E382B">PORTAGE</text>
+    <g font-size="11" font-weight="700" text-anchor="middle"><g><circle cx="78" cy="72" r="11" fill="#1E382B"/><text x="78" y="76" fill="#C3E536">1</text></g>
+    <g><circle cx="168" cy="92" r="11" fill="#1E382B"/><text x="168" y="96" fill="#C3E536">4</text></g>
+    <g><circle cx="150" cy="160" r="11" fill="#1E382B"/><text x="150" y="164" fill="#C3E536">2</text></g>
+    <g><circle cx="214" cy="150" r="11" fill="#1E382B"/><text x="214" y="154" fill="#C3E536">3</text></g></g>
+   </svg>
+   <ol class="pins"><li>Maple YMCA</li><li>Portage YMCA</li><li>Portage Central HS</li><li>Kalamazoo Country Club</li></ol>
+   <span class="k-s">Sketch, not to scale.</span></div>
+ </div>
 </div></section>'''
 def phero(kicker,h1,lede,photo=None,alt=""):
     ph=f'<figure class="phero-photo"><img src="{A}{photo}" alt="{alt}"></figure>' if photo else ""
