@@ -1,6 +1,11 @@
 # Builds the v2 draft pages from shared header/footer. Run: python3 build.py
 import os
-D=os.path.dirname(os.path.abspath(__file__)); A="../../assets/"
+D=os.path.dirname(os.path.abspath(__file__)); A=os.environ.get("ASSETS","../../assets/")
+THEME=os.environ.get("THEME","a"); OUT=os.environ.get("OUT",D); HOME=os.environ.get("HOME_NAME","index.html")
+FONTS={"a":"family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Plus+Jakarta+Sans:wght@400..800",
+"b":"family=Big+Shoulders+Display:wght@700..900&family=Inter:wght@400..800",
+"c":"family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700"}
+CSS=os.environ.get("CSSDIR","")
 ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'
 BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
 NAV=[("about.html","About"),("index.html#how","How it works"),("our-work.html","Our work"),("founders.html","Founders"),("sponsors.html","Sponsors")]
@@ -10,8 +15,8 @@ def page(fname,title,body,cur=None):
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} | The Second Serve (draft v2)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
-<link rel="stylesheet" href="v2.css"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[THEME]}&display=swap">
+<link rel="stylesheet" href="{CSS}v2.css">{"" if THEME=="a" else f'<link rel="stylesheet" href="{CSS}theme-{THEME}.css">'}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="hdr-band"><header class="wrap hdr">
  <a class="brand" href="index.html" aria-label="The Second Serve home">{BRAND}</a>
@@ -197,5 +202,6 @@ proof=phero("Proof",'Labels and<br><span class="hl">receipts.</span>',"Every box
 </div><p style="margin-top:24px"><a class="link" href="our-work.html">Back to Our work {ARW}</a></p></section>'''
 
 for f,t,b,c in [("index.html","Home",home,None),("about.html","About",about,"about.html"),("our-work.html","Our work",ourwork,"our-work.html"),("founders.html","Founders",founders,"founders.html"),("sponsors.html","Sponsors",sponsors,"sponsors.html"),("donate.html","Donate",donate,None),("partner.html","Partner",partner,None),("proof.html","Labels and receipts",proof,"our-work.html")]:
-    open(os.path.join(D,f),"w").write(page(f,t,b,c))
+    html=page(f,t,b,c).replace('href="index.html',f'href="{HOME}')
+    open(os.path.join(OUT,HOME if f=="index.html" else f),"w").write(html)
 print("built")
