@@ -10,6 +10,9 @@ FONTS={"a":"family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&fa
 "m1":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "m2":"family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..700",
 "m3":"family=Archivo:wdth,wght@62..125,400..900&family=Inter:opsz,wght@14..32,400..700",
+"m4":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
+"m5":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
+"m6":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "f":"family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=DM+Sans:opsz,wght@9..40,400..700"}
 CSS=os.environ.get("CSSDIR","")
 ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'
@@ -17,8 +20,8 @@ BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
 NAV=[("about.html","About"),("index.html#how","How it works"),("our-work.html","Our work"),("founders.html","Founders"),("sponsors.html","Sponsors")]
 def page(fname,title,body,cur=None):
     if THEME.startswith("m"):
-        CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css"><link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
-        body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second')
+        CSSLINKS=f'<link rel="stylesheet" href="{CSS}modern.css">'+(f'<link rel="stylesheet" href="{CSS}tone-1.css">' if THEME in ("m4","m5","m6") else "")+f'<link rel="stylesheet" href="{CSS}tone-{THEME[1]}.css">'
+        body=body.replace(f'sec<img class="ballo" src="{A}ball.svg" alt="o">nd','second').replace('balls sent<br>to recycle','balls sent to recycle')
     else:
         CSSLINKS=f'<link rel="stylesheet" href="{CSS}v2.css">'+("" if THEME=="a" else f'<link rel="stylesheet" href="{CSS}theme-{THEME}.css">')
     nav="".join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for h,t in NAV)

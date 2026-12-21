@@ -1,0 +1,24 @@
+/* 1A Photo-first: big hero photo, overlapping welcome card, zig-zag steps */
+.hero{display:flex;flex-direction:column;text-align:left;padding-top:32px}
+.strip-wrap{order:1;margin-top:0}
+.strip{grid-template-columns:1fr;height:clamp(380px,46vw,600px)}
+.strip .ph:not(:first-child){display:none}
+.strip .ph{height:100%!important;border-radius:28px}
+.strip .ph img{object-position:center 60%}
+.tag{display:none}
+.sticker{left:auto;right:28px;top:28px;transform:none}
+.hero-top{order:2;position:relative;z-index:3;margin:-170px 0 0 40px;max-width:900px;background:var(--card);border-radius:24px;padding:40px 44px;box-shadow:0 30px 60px -30px rgba(15,26,20,.45);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);justify-items:start;align-items:end;text-align:left}
+.hero h1{max-width:none;margin-inline:0;font-size:clamp(2.4rem,4.4vw,3.8rem)}
+.hero-side{justify-items:start}.hero .lede{text-align:left;margin:0;font-size:1.02rem}
+.acts{justify-content:flex-start}
+.numbers{border:0;background:transparent}
+.num-row{gap:16px}.num{background:var(--card);border-radius:20px;border:0!important;padding:28px!important;box-shadow:var(--shadow)}
+.steps{grid-template-columns:1fr;gap:28px}
+.step{flex-direction:row;align-items:center;text-align:left;gap:48px}
+.step:nth-child(even){flex-direction:row-reverse}
+.step img{width:52%;aspect-ratio:16/10;flex:none}
+.step-body{padding:0}.step h3{font-size:2rem}.step p{font-size:1.08rem;max-width:26em}
+.sec-head{align-items:flex-start;text-align:left}
+.problem,.problem-row{text-align:left;justify-items:start}
+@media (max-width:860px){.hero-top{margin:-60px 12px 0;padding:24px;grid-template-columns:1fr}.step,.step:nth-child(even){flex-direction:column}.step img{width:100%}}
+.strip .ph img{object-position:center 30%!important}
