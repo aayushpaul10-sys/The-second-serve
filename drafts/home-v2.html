@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draft: homepage hero v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<style>
+:root{--court:#1E382B;--ball:#C3E536;--cream:#F4F1E8;--ink:#17231E;--muted:#5A665F;--wrap:1320px;--g:clamp(18px,4vw,48px)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--g)}
+/* header */
+.hdr{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{white-space:nowrap;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--court);letter-spacing:-.01em;display:flex;align-items:center}
+.brand img{width:19px;height:19px;margin:0 1px;display:inline-block}
+.nav{display:flex;gap:28px;font-weight:600;font-size:.95rem}.nav a{text-decoration:none;color:var(--court)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;white-space:nowrap}
+.btn-dark{background:var(--court);color:var(--cream)}.btn-line{border:2px solid var(--court);color:var(--court)}
+.btn-sm{height:42px;padding:0 20px;font-size:.92rem}
+.arrow{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ball);color:var(--court);font-size:.9rem}
+.menu{display:none;width:44px;height:44px;border-radius:50%;background:var(--court);border:0}
+.menu i{display:block;width:18px;height:2px;background:var(--cream);margin:4px auto}
+/* hero */
+.hero{padding-block:clamp(12px,2vw,28px) clamp(40px,5vw,72px)}
+.top{display:grid;grid-template-columns:1fr minmax(280px,360px);gap:40px;align-items:end}
+.side{display:grid;gap:22px;padding-bottom:10px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--court)}
+.kicker .dot{width:9px;height:9px;border-radius:50%;background:#3BA55C;box-shadow:0 0 0 4px rgba(59,165,92,.18)}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-variation-settings:"wdth" 75;font-weight:800;color:var(--court);
+ font-size:clamp(3.2rem,9.4vw,9.6rem);line-height:.86;letter-spacing:-.035em;margin:18px 0 0;text-transform:uppercase}
+h1 .hl{position:relative;white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.02em;height:.14em;background:var(--ball);z-index:-1;border-radius:4px}
+h1 .ballo{display:inline-block;width:.74em;height:.74em;vertical-align:-.02em;margin:0 .01em}
+.acts{flex-wrap:wrap}
+.lede{font-size:clamp1.05rem;font-size:clamp(1.02rem,1.25vw,1.15rem);color:var(--muted)}.lede b{color:var(--court)}
+.acts{display:flex;gap:12px}
+.strip{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:14px;margin-top:clamp(28px,4vw,48px);height:clamp(260px,34vw,440px)}
+.ph{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#ddd}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.p1 img{object-position:center 62%}.ph.p3 img{object-position:center 40%}
+.tag{position:absolute;left:14px;bottom:14px;background:rgba(244,241,232,.94);color:var(--court);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px}
+.sticker{position:absolute;right:-18px;top:-26px;width:148px;height:148px;border-radius:50%;background:var(--ball);color:var(--court);display:grid;place-content:center;text-align:center;transform:rotate(10deg);box-shadow:0 14px 30px -12px rgba(30,56,43,.45);z-index:2}
+.sticker b{font-family:"Bricolage Grotesque";font-variation-settings:"wdth" 75;font-size:2.6rem;line-height:.9;font-weight:800}
+.sticker span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.2;margin-top:4px}
+.strip-wrap{position:relative}
+@media (max-width:860px){
+ .top{grid-template-columns:1fr;gap:24px}.hdr .btn-dark{display:none}
+ .nav,.hdr .btn-line{display:none}.menu{display:block}.hdr .btn{height:42px;padding:0 16px}
+ .row{grid-template-columns:1fr}.acts .btn{flex:1;justify-content:center}
+ .strip{grid-template-columns:1fr 1fr;grid-template-rows:260px 200px;height:auto}.ph.p1{grid-column:1/-1}
+ .sticker{width:112px;height:112px;right:-6px;top:-22px}.sticker b{font-size:1.9rem}.sticker span{font-size:.6rem}
+}
+</style></head><body>
+<header class="wrap hdr">
+ <a class="brand" href="#">The Sec<img src="../assets/ball.svg" alt="">nd Serve</a>
+ <nav class="nav"><a href="#">About</a><a href="#">How it works</a><a href="#">Our work</a><a href="#">Founders</a><a href="#">Sponsors</a></nav>
+ <div style="display:flex;gap:10px;align-items:center"><a class="btn btn-line btn-sm" href="#">Donate</a><a class="btn btn-dark btn-sm" href="#">Partner with us</a><button class="menu" aria-label="Menu"><i></i><i></i></button></div>
+</header>
+<main>
+<section class="hero wrap">
+ <div class="top"><div><span class="kicker"><span class="dot"></span>Now collecting in Southwest Michigan</span>
+ <h1>Every ball gets a <span class="hl">sec<img class="ballo" src="../assets/ball.svg" alt="o">nd serve.</span></h1>
+ </div><div class="side">
+  <p class="lede"><b>Free pickup</b> of used tennis balls from courts and clubs. We ship them to be recycled into playgrounds and new courts.</p>
+  <div class="acts"><a class="btn btn-dark" href="#">Partner your facility <span class="arrow">→</span></a><a class="btn btn-line" href="#">Donate</a></div>
+ </div></div>
+ <div class="strip-wrap">
+  <div class="sticker"><b>1,000</b><span>balls sent<br>to recycle</span></div>
+  <div class="strip">
+   <figure class="ph p1"><img src="../assets/hero-1400.jpg" alt="Aayush and Ryan with two boxes of collected tennis balls"><span class="tag">Founders Aayush &amp; Ryan</span></figure>
+   <figure class="ph p2"><img src="../assets/bin-court.jpg" alt="Second Serve bin on an indoor court"><span class="tag">Bins on the court</span></figure>
+   <figure class="ph p3"><img src="../assets/boxes.jpg" alt="Boxes packed with used tennis balls"><span class="tag">250 balls a box</span></figure>
+  </div>
+ </div>
+</section>
+</main></body></html>
