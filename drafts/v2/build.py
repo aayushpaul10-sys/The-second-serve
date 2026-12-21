@@ -176,6 +176,7 @@ if THEME in ("d","m2","m7","m8","m9"):
  </div>
 </div></section>'''
 def phero(kicker,h1,lede,photo=None,alt=""):
+    if THEME.startswith("m"): h1=h1.replace("<br>"," ")
     ph=f'<figure class="phero-photo"><img src="{A}{photo}" alt="{alt}"></figure>' if photo else ""
     inner=f'<div><span class="kicker"><span class="dot"></span>{kicker}</span><h1 class="display h-xl">{h1}</h1><p class="lede">{lede}</p></div>'
     return f'<section class="phero wrap">{"<div class=phero-grid>"+inner+ph+"</div>" if photo else inner}</section>'
