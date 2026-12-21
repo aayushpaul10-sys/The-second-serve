@@ -15,3 +15,38 @@
 .cta-in{background:var(--ball)}.cta h2,.cta h2 em{color:var(--court)}
 .cta .btn-ball{background:var(--court);color:#fff}.cta .btn-line{color:var(--court);border-color:rgba(30,56,43,.35)}
 .menu{background:transparent}
+/* ---- Sports: full-bleed photo hero, wide athletic type ---- */
+:root{--display:"Archivo",system-ui,sans-serif}
+h1,h2,h3{font-variation-settings:"wdth" 118;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+.h-xl{font-size:clamp(2.6rem,6vw,5.6rem);line-height:.95}
+.h-md{font-size:clamp(1.8rem,3vw,2.6rem)}
+.hero{position:relative;min-height:min(92vh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:120px 72px}
+.hero-top{position:relative;z-index:2;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr)}
+.hero h1{color:#fff;max-width:11ch}
+.hero .lede{color:rgba(255,255,255,.82)}
+.strip-wrap{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);margin:0;z-index:0}
+.strip{height:100%;grid-template-columns:1fr;gap:0}
+.strip .ph{border-radius:0}.strip .ph:not(:first-child){display:none}
+.strip .ph img{object-position:center 58%}
+.strip .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,31,23,.35) 0%,rgba(15,31,23,.15) 35%,rgba(15,31,23,.92) 100%)}
+.tag{display:none}
+.sticker{top:auto;bottom:72px;right:var(--g);border-radius:6px;padding:14px 18px}
+.sticker{right:max(var(--g),calc((100vw - var(--wrap))/2 + var(--g)))}
+.numbers{background:var(--ball);border:0}
+.num{border-left-color:rgba(30,56,43,.2)}
+.num b{color:var(--court);font-family:var(--display);font-variation-settings:"wdth" 118;font-weight:800}
+.num span{color:#2c3d17;font-weight:600}
+.giant{font-variation-settings:"wdth" 125;font-weight:900}
+.giant small{text-transform:uppercase;color:#fff}
+.step{position:relative;border:0;min-height:420px;justify-content:flex-end}
+.step img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.step::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(15,31,23,.95));z-index:1}
+.step-body{position:relative;z-index:2}
+.step h3{font-size:1.8rem;color:#fff}.step p{color:rgba(255,255,255,.8)}
+.role h3{font-size:1.4rem}
+.places strong{font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:700;text-transform:uppercase;letter-spacing:0}
+.cta h2{font-size:clamp(2rem,4vw,3.4rem)}
+@media (max-width:860px){.hero{min-height:720px}.hero-top{grid-template-columns:1fr}.sticker{display:none}}
+.sticker{display:none}
+.problem-row h2,.foot h2{text-transform:none!important;font-variation-settings:normal}
+.hero .kicker{color:var(--ball)}

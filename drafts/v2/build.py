@@ -7,9 +7,9 @@ FONTS={"a":"family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&fa
 "c":"family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700",
 "d":"family=Manrope:wght@400..800",
 "e":"family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700",
-"m1":"family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..700",
+"m1":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "m2":"family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..700",
-"m3":"family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..700",
+"m3":"family=Archivo:wdth,wght@62..125,400..900&family=Inter:opsz,wght@14..32,400..700",
 "f":"family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=DM+Sans:opsz,wght@9..40,400..700"}
 CSS=os.environ.get("CSSDIR","")
 ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'

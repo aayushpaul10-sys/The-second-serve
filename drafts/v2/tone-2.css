@@ -6,3 +6,27 @@
 .kpi.big b{color:#fff}.kpi.big .k-l,.kpi.big .k-s{color:rgba(255,255,255,.72)}
 .kpi.big .kbar{background:rgba(255,255,255,.18)}.kpi.big .kbar i{background:var(--ball)}
 .sticker{display:none}
+/* ---- Impact: report layout ---- */
+:root{--display:"Inter Tight","Inter",sans-serif}
+.hero{padding-bottom:40px}
+.hero-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.h-xl{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:600}
+.strip-wrap{margin-top:40px}
+.strip{grid-template-columns:repeat(3,1fr);height:clamp(200px,20vw,280px);gap:12px}
+.ph{border-radius:10px}
+.impact{background:var(--bg);border-top:1px solid var(--line);padding-top:72px}
+.kpi{border-radius:10px}
+.giant{font-size:clamp(4rem,8vw,6.5rem)}
+.problem{border-top:1px solid var(--line)}
+/* steps become a numbered timeline */
+.steps{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+.step{flex-direction:row-reverse;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;gap:32px;padding:24px 0;background:transparent}
+.step img{width:220px;flex:none;aspect-ratio:3/2;border-radius:10px}
+.step-body{flex:1;padding:0;display:grid;grid-template-columns:64px 1fr;column-gap:16px}
+.step-n{grid-row:1 / span 2;width:44px;height:44px;font-size:1rem;background:var(--court);color:#fff;border-radius:10px}
+.step h3{font-size:1.5rem}
+.roles{gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.role{border:0;border-radius:0;border-left:1px solid var(--line)}.role:first-child{border-left:0}
+.role:hover{box-shadow:none;background:var(--surface)}
+.fcard{border-radius:10px}
+@media (max-width:860px){.step{flex-direction:column;align-items:stretch}.step img{width:100%}.role{border-left:0;border-top:1px solid var(--line)}}
