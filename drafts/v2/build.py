@@ -91,6 +91,10 @@ def page(fname,title,body,cur=None):
             hv=f'''<section class="hero hv hv-b"><div class="hvb-panel"><span class="kicker"><span class="dot"></span>Free tennis ball recycling in Michigan</span>{H1}<p class="lede">We collect used balls from courts and clubs for free, and ship every one to be recycled.</p>{BTN}
  <dl class="hero-stats" data-ground><div><dt>Balls recycled</dt><dd>1,150</dd></div><div><dt>Partner sites</dt><dd>4</dd></div><div><dt>Raised</dt><dd>$380</dd></div></dl></div>
  <figure class="hvb-photo"><img src="{A}hero-1400.jpg" alt="Founders Aayush and Ryan with boxes of balls"><figcaption>Founders Aayush &amp; Ryan, pickup day</figcaption></figure></section>'''
+        elif HV=="e":
+            hv=f'''<section class="hero wrap hv hv-e"><figure class="hve-bg" aria-hidden="true"><img src="{A}bin-front.jpg" alt=""></figure>
+ <div class="hve-copy"><span class="kicker"><span class="dot"></span>Free tennis ball recycling in Michigan</span>{H1}<p class="lede">We collect used balls from courts and clubs for free, and ship every one to be recycled.</p>{BTN}</div>
+ <dl class="hero-stats" data-ground><div class="s1"><dd>1,150</dd><dt>balls recycled so far</dt></div><div class="s2"><dd>4</dd><dt>partner sites</dt></div><div class="s3"><dd>$380</dd><dt>raised</dt></div></dl></section>'''
         elif HV=="d":
             hv=f'''<section class="hero wrap hv hv-d"><div class="hvd-copy"><span class="kicker"><span class="dot"></span>Free tennis ball recycling in Michigan</span>{H1}<p class="lede">We collect used balls from courts and clubs for free, and ship every one to be recycled.</p>{BTN}<div data-ground class="hvd-ground"></div></div>
  <figure class="hvd-photo"><img src="{A}bin-court.jpg" alt="A Second Serve collection bin next to the net on an indoor court">
