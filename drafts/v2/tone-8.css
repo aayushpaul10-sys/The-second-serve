@@ -44,3 +44,21 @@
  .where-photo{display:none}
 }
 @media (prefers-reduced-motion:reduce){.hero-bg img{animation:none;transform:none}.reel-track{animation:none}}
+/* framing: each photo cropped for the box it sits in */
+.hero-bg img{object-position:50% 36%}
+.pb-bg img{object-position:50% 68%}
+.how-frame img[src$="bin-front.jpg"],.pstep-photo[src$="bin-front.jpg"]{object-position:50% 78%!important}
+.how-frame img[src$="packing.jpg"]{object-position:62% 55%}
+.pstep-photo[src$="packing.jpg"]{object-position:55% 58%}
+.how-frame img[src$="boxes.jpg"]{object-position:62% 62%}
+.pstep-photo[src$="boxes.jpg"]{object-position:55% 62%}
+.where-photo img{object-position:42% 62%}
+.reel img[src$="hero-1400.jpg"]{object-position:50% 48%}
+.reel img[src$="bin-court.jpg"]{object-position:40% 66%}
+.reel img[src$="packing.jpg"]{object-position:50% 56%}
+.reel img[src$="Balls2.jpg"]{object-position:50% 70%}
+.fcard img{object-position:50% 22%}
+.phero-photo img[src$="hero-1400.jpg"]{object-position:50% 40%}
+.gallery img[src$="hero-1400.jpg"]{object-position:50% 45%}
+.gallery img[src$="packing.jpg"]{object-position:55% 55%}
+.gallery img[src$="Balls2.jpg"]{object-position:50% 70%}

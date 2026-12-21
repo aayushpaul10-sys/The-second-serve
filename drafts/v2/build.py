@@ -17,11 +17,29 @@ FONTS={"a":"family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&fa
 "m7":"family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700",
 "f":"family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=DM+Sans:opsz,wght@9..40,400..700"}
 CSS=os.environ.get("CSSDIR","")
+LIVE=os.environ.get("LIVE")=="1"
+BEACON="<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"a49367b64d8b47aeb90f3d710503b3de\"}'></script><!-- End Cloudflare Web Analytics -->"
+DESC={"index.html":"The Second Serve collects used tennis balls from facilities in Southwest Michigan for free and ships them to RecycleBalls to be recycled.",
+"about.html":"Why The Second Serve exists and how we keep tennis balls out of landfills in Southwest Michigan.",
+"donate.html":"Donate to The Second Serve to keep tennis ball collection free for facilities in Southwest Michigan.",
+"founders.html":"The two Portage Central students who founded The Second Serve.",
+"our-work.html":"Photos from The Second Serve pickups and shipments, plus our shipping records.",
+"partner.html":"Start a free tennis ball pickup program or get a collection bin at your facility in Michigan.",
+"proof.html":"Shipping labels and RecycleBalls receipts for every box The Second Serve has sent.",
+"sponsors.html":"Sponsor The Second Serve to cover shipping costs so tennis facilities can recycle balls for free."}
+LTITLE={"index.html":"The Second Serve | Tennis Ball Recycling in Southwest Michigan","partner.html":"Partner with us | The Second Serve","proof.html":"Labels and receipts | The Second Serve"}
+def HEAD(f,t):
+    if not LIVE: return f"<title>{t} | The Second Serve (draft v2)</title>"
+    csp="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self' https://hcb.hackclub.com"
+    return (f'<title>{LTITLE.get(f,t+" | The Second Serve")}</title>\n<meta name="description" content="{DESC[f]}">\n<meta name="theme-color" content="#1E382B">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n'
+      f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">')
 ARW='<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'
 BRAND=f'The Sec<img src="{A}ball.svg" alt="" width="19" height="19">nd Serve'
 NAV=[("about.html","About"),("index.html#how","How it works"),("our-work.html","Our work"),("founders.html","Founders"),("sponsors.html","Sponsors")]
 def page(fname,title,body,cur=None):
-    SCRIPT=(f'<script src="{CSS}prog.js"></script>' if THEME in ("m7","m8") else "")+f'<script src="{CSS}fx.js"></script>'
+    JS=os.environ.get("JSDIR",CSS)
+    SCRIPT=(f'<script src="{JS}prog.js"></script>' if THEME in ("m7","m8") else "")+f'<script src="{JS}fx.js"></script>'
+    if LIVE: SCRIPT+=BEACON
     if THEME in ("m7","m8") and '<ol class="steps">' in body:
         import re as _re
         prog=f'''<div class="how-grid">
@@ -53,7 +71,7 @@ def page(fname,title,body,cur=None):
     nav="".join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for h,t in NAV)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | The Second Serve (draft v2)</title>
+{HEAD(fname,title)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[THEME]}&display=swap">
 {CSSLINKS}</head><body>

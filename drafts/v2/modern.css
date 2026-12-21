@@ -212,3 +212,5 @@ h1,h2,h3{margin:0;color:var(--head);font-family:var(--display);font-weight:600;l
 .fcard figcaption p{margin-top:6px}
 @media (max-width:860px){.phero-grid,.docs,.socials{grid-template-columns:1fr}.facts,.contacts,.mini-steps{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
 .on-dark .places strong{color:#fff}.on-dark .places .n,.on-dark .places .city{color:rgba(255,255,255,.7)}.on-dark .places li{border-color:rgba(255,255,255,.16)}
+@media (max-width:1000px){.hdr-band.open .nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;padding:12px var(--g) 20px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.hdr-band.open .nav a{padding:14px 4px;font-size:1.1rem;border-bottom:1px solid var(--line)}.hdr-band.open .menu i:first-child{transform:translateY(3px) rotate(45deg)}.hdr-band.open .menu i:last-child{transform:translateY(-2.5px) rotate(-45deg)}}
+@media (max-width:520px){.hdr-acts .btn-line{display:none}}

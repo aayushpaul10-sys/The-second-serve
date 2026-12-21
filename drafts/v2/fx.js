@@ -53,3 +53,8 @@ $$('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.fa
 const band=document.querySelector('.hdr-band');
 if(band){const on=()=>band.style.boxShadow=scrollY>8?'0 6px 20px -12px rgba(15,26,20,.35)':'';addEventListener('scroll',on,{passive:true});on()}
 }
+/* mobile menu */
+(()=>{const b=document.querySelector('.menu'),band=document.querySelector('.hdr-band');if(!b||!band)return;
+b.addEventListener('click',()=>{const o=band.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+band.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{band.classList.remove('open');b.setAttribute('aria-expanded','false')}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&band.classList.contains('open')){band.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})})();
