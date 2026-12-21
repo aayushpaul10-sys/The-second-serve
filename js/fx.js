@@ -51,7 +51,7 @@ $$('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.fa
 
 // 5. Header gains a shadow once you scroll.
 const band=document.querySelector('.hdr-band');
-if(band){const on=()=>band.style.boxShadow=scrollY>8?'0 6px 20px -12px rgba(15,26,20,.35)':'';addEventListener('scroll',on,{passive:true});on()}
+if(band){const on=()=>{band.style.boxShadow=scrollY>8?'0 6px 20px -12px rgba(15,26,20,.35)':'';band.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',on,{passive:true});on()}
 }
 /* mobile menu */
 (()=>{const b=document.querySelector('.menu'),band=document.querySelector('.hdr-band');if(!b||!band)return;
