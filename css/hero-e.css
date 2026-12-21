@@ -3,7 +3,7 @@
 .hv-e{background:#12221a}
 .hve-bg{position:absolute;top:0;bottom:0;right:0;left:38%;margin:0;z-index:-1}
 .hve-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.hve-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#12221a 0%,rgba(18,34,26,.55) 30%,rgba(18,34,26,0) 60%),linear-gradient(180deg,rgba(18,34,26,0) 55%,rgba(18,34,26,.85) 100%)}
+.hve-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,34,26,.8) 0,rgba(18,34,26,0) 180px),linear-gradient(90deg,#12221a 0%,rgba(18,34,26,.55) 30%,rgba(18,34,26,0) 60%),linear-gradient(180deg,rgba(18,34,26,0) 55%,rgba(18,34,26,.85) 100%)}
 .hve-copy{display:grid;gap:22px;justify-items:start;max-width:560px}
 .hv-e h1{color:#fff;margin:0;max-width:10ch;font-size:clamp(3rem,6vw,5.4rem);line-height:.98}.hv-e .hl{color:var(--ball);font-style:italic}
 .hv-e .kicker{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25);backdrop-filter:blur(8px)}
@@ -16,3 +16,14 @@
 .hv-e .hero-stats dt{color:rgba(255,255,255,.75)!important;margin-top:6px}
 .hv-e .hero-stats .s1 dd{color:var(--ball)!important;font-size:clamp(4rem,7vw,6rem)!important;letter-spacing:-.04em;line-height:.85}
 @media (max-width:860px){.hve-bg{left:0}.hv-e{min-height:0;padding:160px 22px 26px!important;border-radius:24px}.hve-bg img{object-position:50% 60%}.hve-bg::after{background:linear-gradient(180deg,rgba(18,34,26,.2) 0%,rgba(18,34,26,.75) 40%,rgba(18,34,26,.92) 100%)}.hv-e .hero-stats{grid-template-columns:1fr 1fr!important;gap:14px 0!important}.hv-e .hero-stats .s1{grid-column:1/-1;padding:0!important}.hv-e .hero-stats .s2{padding-left:0!important;border-left:0}.hv-e .hero-stats div{padding-right:16px!important}.hv-e .hero-stats dd{font-size:1.8rem!important}}
+/* homepage: header sits on the photo, full-bleed hero */
+body:has(.hv-e) .hdr-band{position:fixed;left:0;right:0;top:0;transition:background .25s,border-color .25s}
+body:has(.hv-e) .hdr-band:not(.scrolled):not(.open){background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+body:has(.hv-e) .hdr-band:not(.scrolled):not(.open) .brand,body:has(.hv-e) .hdr-band:not(.scrolled):not(.open) .nav a{color:#fff}
+body:has(.hv-e) .hdr-band:not(.scrolled):not(.open) .nav a{color:rgba(255,255,255,.82)}
+body:has(.hv-e) .hdr-band:not(.scrolled):not(.open) .btn-line{color:#fff;border-color:rgba(255,255,255,.4);background:transparent}
+body:has(.hv-e) .hdr-band:not(.scrolled):not(.open) .btn-dark{background:var(--ball);color:var(--court)}
+body:has(.hv-e) .hdr-band:not(.scrolled):not(.open) .menu{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+body:has(.hv-e) .hdr-band:not(.scrolled):not(.open) .menu i{background:#fff}
+.hv-e{max-width:none!important;width:100%;margin:0!important;border-radius:0!important;min-height:min(100vh,900px);padding:120px max(var(--g),calc((100vw - var(--wrap))/2 + var(--g))) clamp(36px,5vw,64px)!important}
+@media (max-width:860px){.hv-e{min-height:100svh;padding:150px var(--g) 28px!important}}
