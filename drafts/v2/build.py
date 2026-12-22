@@ -232,8 +232,8 @@ home=f'''<section class="hero wrap">
  <div class="split">
   <div><span class="kicker"><span class="dot"></span>Founded August 2026</span><h2 id="f-t" class="display h-lg" style="margin-top:14px">Two players from Portage</h2><p class="lede" style="margin:20px 0 24px">Portage Central students making the sport they love more sustainable.</p><a class="link" href="founders.html">Meet the founders {ARW}</a></div>
   <div class="founders">
-   <figure class="fcard"><img src="{A}aayush-800.jpg" alt="Aayush Paul" loading="lazy"><figcaption><strong>Aayush Paul</strong><span class="chip">Media &amp; shipping</span></figcaption></figure>
-   <figure class="fcard"><img src="{A}ryan-800.jpg" alt="Ryan Fan" loading="lazy"><figcaption><strong>Ryan Fan</strong><span class="chip">Finance &amp; ops</span></figcaption></figure>
+   <figure class="fcard"><img src="{A}aayush-800.jpg" alt="Aayush Paul" loading="lazy"><figcaption><strong>Aayush Paul</strong><span class="chip">Co-founder</span></figcaption></figure>
+   <figure class="fcard"><img src="{A}ryan-800.jpg" alt="Ryan Fan" loading="lazy"><figcaption><strong>Ryan Fan</strong><span class="chip">Co-founder</span></figcaption></figure>
   </div>
  </div>
 </section>
@@ -284,8 +284,8 @@ ourwork=phero("Our work",'Every ball, <span class="hl">by hand.</span>',"Photos 
 
 founders=phero("The founders",'Two players.<br>One <span class="hl">mission.</span>',"Portage Central High School students who started The Second Serve in August 2026.")+f'''
 <section class="wrap" style="padding-bottom:var(--sec)"><div class="founders">
- <figure class="fcard"><img src="{A}aayush-800.jpg" alt="Aayush Paul"><figcaption><div><strong>Aayush Paul</strong><p style="color:var(--muted);font-size:.95rem;margin-top:6px">Runs media and outreach. Collects, counts and ships the balls.</p></div><span class="chip">Co-founder</span></figcaption></figure>
- <figure class="fcard"><img src="{A}ryan-800.jpg" alt="Ryan Fan"><figcaption><div><strong>Ryan Fan</strong><p style="color:var(--muted);font-size:.95rem;margin-top:6px">Runs finance and operations so pickup and shipping stay efficient.</p></div><span class="chip">Co-founder</span></figcaption></figure>
+ <figure class="fcard"><img src="{A}aayush-800.jpg" alt="Aayush Paul"><figcaption><div><strong>Aayush Paul</strong></div><span class="chip">Co-founder</span></figcaption></figure>
+ <figure class="fcard"><img src="{A}ryan-800.jpg" alt="Ryan Fan"><figcaption><div><strong>Ryan Fan</strong></div><span class="chip">Co-founder</span></figcaption></figure>
 </div></section>
 {CTA}'''
 
